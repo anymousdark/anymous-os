@@ -56,18 +56,53 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 
 ## Baixar e gravar
 
-A ISO **não fica neste repositório** (é grande demais e não deve ser versionada). O build gera:
+A ISO 12.8 está publicada nos **assets da release**, dividida em duas partes
+porque o GitHub limita cada arquivo de release a 2 GiB:
+
+**<https://github.com/anymousdark/anymous-os/releases/tag/v12.8>**
+
+O guia completo, com comandos para Linux, macOS e Windows, está em
+[`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
 
 ```text
-Anymous-12.8-amd64.iso
+Anymous-12.8-amd64.iso.part1  (1,86 GiB)
+Anymous-12.8-amd64.iso.part2  (1,29 GiB)
+Anymous-12.8-amd64.iso        (3,14 GiB após juntar)
 SHA256: 1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94
 ```
 
-Para usar no Ventoy:
+### Baixar pelo terminal
+
+O script abaixo baixa as duas partes, confere os hashes, junta e valida a ISO
+completa:
+
+```bash
+curl -fL -O https://raw.githubusercontent.com/anymousdark/anymous-os/main/scripts/baixar-iso.sh
+bash baixar-iso.sh
+```
+
+Ou manualmente:
+
+```bash
+BASE=https://github.com/anymousdark/anymous-os/releases/download/v12.8
+curl -fL -O "$BASE/Anymous-12.8-amd64.iso.part1"
+curl -fL -O "$BASE/Anymous-12.8-amd64.iso.part2"
+curl -fL -O "$BASE/SHA256SUMS.parts"
+sha256sum -c SHA256SUMS.parts
+cat Anymous-12.8-amd64.iso.part1 Anymous-12.8-amd64.iso.part2 > Anymous-12.8-amd64.iso
+sha256sum Anymous-12.8-amd64.iso
+```
+
+O hash final tem de ser
+`1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94`.
+No Windows, use `copy /b`; no macOS, use `shasum -a 256`. Todos os detalhes
+estão em [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
+
+### Gravar no Ventoy
 
 1. Monte o pendrive Ventoy.
 2. Copie a ISO **como arquivo** para a raiz do pendrive. **Nunca use `dd`** para “gravar” a ISO no Ventoy.
-3. Confira o SHA256 com o arquivo `SHA256SUMS` deste repositório.
+3. Confira o SHA256 do arquivo copiado com o valor acima.
 4. Boot pelo menu do Ventoy e escolha `Anymous 12.8`.
 
 O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live depende dele.
@@ -126,15 +161,20 @@ Detalhes dos offsets e do histórico ficam em [`docs/ESTADO-BUILD.md`](docs/ESTA
 ├── README.md
 ├── REGRAS.md
 ├── SHA256SUMS
+├── SHA256SUMS.parts
 ├── docs/
+│   ├── BAIXAR-ISO.md
 │   ├── CHANGELOG.md
 │   └── ESTADO-BUILD.md
 └── scripts/
+    ├── baixar-iso.sh
     ├── build-iso.sh
     └── patch-compositor.sh
 ```
 
-Não são versionados: ISOs, `filesystem.squashfs`, rootfs, backups, `.deb` e dados pessoais.
+Não são versionados no Git: ISOs, `filesystem.squashfs`, rootfs, backups,
+`.deb` e dados pessoais. A ISO fica nos **assets da release**, dividida em
+partes; o Git guarda apenas fontes, scripts, documentação e hashes.
 
 ---
 
