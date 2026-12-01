@@ -42,7 +42,7 @@ O compositor 12.3 (que crashava) ficou em
 - Identidade 12.8 aplicada em `os-release` (`/etc` e `/usr/lib`), `lsb-release`,
   `issue`, `issue.net`, `motd`, scripts `anymous-*`, `anymous-firstboot.service`
   e `generate-menus.sh`.
-- Copiada para a Ventoy **como arquivo** (nunca com `dd`).
+- Copiar para a Ventoy **como arquivo** (nunca com `dd`); pendente de pen conectado.
 
 ### Correção 12.8 (barra superior removida, Waydroid e ferramentas)
 
