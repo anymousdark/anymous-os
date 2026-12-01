@@ -64,7 +64,7 @@ Para usar no Ventoy:
 
 1. Monte o pendrive Ventoy.
 2. Copie a ISO **como arquivo** para a raiz do pendrive. **Nunca use `dd`** para “gravar” a ISO no Ventoy.
-3. Confira o SHA256 com o arquivo `SHA256SUMS` publicado junto da release.
+3. Confira o SHA256 com o arquivo `SHA256SUMS` deste repositório.
 4. Boot pelo menu do Ventoy e escolha `Anymous 12.8`.
 
 O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live depende dele.
