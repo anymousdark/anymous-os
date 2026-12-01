@@ -14,8 +14,8 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 ## Destaques da 12.8
 
 - **Barra superior removida** do compositor: as janelas usam a tela inteira, sem faixa reservada e sem painel aparecendo no topo.
-- **Dock sempre visível**, à esquerda, com os botões de janela à direita (`:minimize,maximize,close`).
-- **Waydroid 1.6.3 sob demanda:** Android em container, com imagens e dados migrados. O serviço **não arranca no boot**; abre pelo atalho “Waydroid (Anymous)” quando você quiser.
+- **Dock sempre visível**, com os botões de janela à direita (`:minimize,maximize,close`).
+- **Waydroid 1.6.3 sob demanda:** Android em container. No sistema instalado, as imagens e os dados já foram migrados. O serviço **não arranca no boot**; abre pelo atalho “Waydroid (Anymous)” quando você quiser.
 - **Pacote maior de ferramentas de hacking e forense** (lista abaixo), mantendo zphisher, Metasploit, Nikto, rdpdump, NSA básicas e FDR SYSTEM 1.6.11.
 - **Instalador com identidade própria:** `--bootloader-id=anymous`; sem entradas `debian` sobrando no ESP.
 - **NVRAM limpa:** apenas `Boot0000 Ubuntu` e `Boot0001 Anymous`, com `BootOrder: 0001,0000`.
@@ -27,7 +27,7 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 - Desktop Cutefish com tema MacTahoe, wallpaper próprio e Plymouth temático.
 - Navegador Chromium, KeePassXC, Monero GUI, Tor Browser, Wireshark, Helium, entre outros apps.
 - Ferramentas de rede, web, senhas, Wi-Fi, forense e Android.
-- Waydroid com Android x86_64 (imagens MAINLINE) para apps Android.
+- Waydroid com Android x86_64 (imagens MAINLINE) para apps Android; se as imagens não estiverem presentes, inicialize com `sudo waydroid init`.
 - Sem usuários embutidos além do `live` (ISO) e do usuário criado na instalação.
 - `anymous-cleanup` idempotente: não apaga autologin e não duplica entradas EFI.
 
