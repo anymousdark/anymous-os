@@ -63,7 +63,7 @@ O repositório inclui `scripts/baixar-iso.sh`, que baixa, verifica as partes,
 junta e confere o SHA256 final:
 
 ```bash
-curl -fL -O https://raw.githubusercontent.com/anymousdark/anymous-os/main/scripts/baixar-iso.sh
+curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v12.8/baixar-iso.sh
 bash baixar-iso.sh
 ```
 

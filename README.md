@@ -7,6 +7,8 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 **Repositório oficial:** <https://github.com/anymousdark/anymous-os>  
 **Release 12.8:** <https://github.com/anymousdark/anymous-os/releases/tag/v12.8>
 
+[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-12.8-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v12.8)
+
 > **Versão atual:** 12.8 "Tahoe"
 > **Base:** Debian 13 trixie + Cutefish (Wayland)
 > **Volume da ISO:** `OA_LIVE`
@@ -54,7 +56,7 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 
 ---
 
-## Baixar e gravar
+## Baixar ISO
 
 A ISO 12.8 está publicada nos **assets da release**, dividida em duas partes
 porque o GitHub limita cada arquivo de release a 2 GiB:
@@ -77,7 +79,7 @@ O script abaixo baixa as duas partes, confere os hashes, junta e valida a ISO
 completa:
 
 ```bash
-curl -fL -O https://raw.githubusercontent.com/anymousdark/anymous-os/main/scripts/baixar-iso.sh
+curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v12.8/baixar-iso.sh
 bash baixar-iso.sh
 ```
 
@@ -97,6 +99,17 @@ O hash final tem de ser
 `1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94`.
 No Windows, use `copy /b`; no macOS, use `shasum -a 256`. Todos os detalhes
 estão em [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
+
+### Scripts fixos da release
+
+Estes scripts também ficam anexados à release `v12.8`, além de estarem no
+diretório `scripts/` do repositório:
+
+| Script | O que faz | Download fixo |
+|---|---|---|
+| `baixar-iso.sh` | Baixa as 2 partes, confere os hashes, junta e valida a ISO | [baixar](https://github.com/anymousdark/anymous-os/releases/download/v12.8/baixar-iso.sh) |
+| `build-iso.sh` | Reconstrói a ISO a partir do rootfs e da árvore `~/isobuild` | [baixar](https://github.com/anymousdark/anymous-os/releases/download/v12.8/build-iso.sh) |
+| `patch-compositor.sh` | Aplica o patch da barra superior no `cutefish-compositor` | [baixar](https://github.com/anymousdark/anymous-os/releases/download/v12.8/patch-compositor.sh) |
 
 ### Gravar no Ventoy
 
