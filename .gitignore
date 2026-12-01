@@ -1,0 +1,13 @@
+# Artefatos de build (nunca versionar)
+*.iso
+*.squashfs
+*.img
+*.deb
+backups/
+cutefish-installer.orig.bak
+
+# Dados locais / temporários
+.env
+*.log
+.cache/
+tmp/

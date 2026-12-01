@@ -1,0 +1,52 @@
+# Changelog — Anymous
+
+## 12.8 "Tahoe" — 01/12/2026
+
+- Barra superior do Cutefish removida por patch em
+  `MenuBarWindow::updateGeometry()` (`0x5a0010`: `0x41` → `0xC3`); painel não
+  desenha nem reserva espaço. Dock e botões à direita preservados.
+- Waydroid 1.6.3 instalado (`repo.waydro.id`, trixie), com `lxc` e `iptables`.
+  Imagens e dados migrados; UID/GID do usuário instalado mapeados. Serviço
+  `waydroid-container.service` desabilitado no boot e iniciado sob demanda por
+  `anymous-waydroid`.
+- Novas ferramentas: hydra, john, hashcat, reaver, bully, pixiewps,
+  hcxdumptool, hcxtools, cowpatty, mdk4, wifite, bettercap, ettercap-text-only,
+  dsniff, nbtscan, whatweb, wafw00f, dirb, wfuzz, recon-ng, dnsrecon, dnsenum,
+  fierce, foremost, sleuthkit, apktool, adb, fastboot, proxychains4, smbclient,
+  gdb, netcat-openbsd, socat, tcpdump, tshark, hping3, python3-scapy, whois,
+  bind9-dnsutils, ldnsutils, sslscan, testssl.sh, medusa, crunch, cewl, chntpw,
+  fcrackzip, pdfcrack, python3-impacket, python3-pwntools e python3-yara.
+- Instalador passa a usar `--bootloader-id=anymous`; `EFI/debian` removido.
+  NVRAM mantida em `Boot0000 Ubuntu` + `Boot0001 Anymous`, ordem `0001,0000`.
+- Sessões OpenCode e projeto copiados para o sistema instalado.
+- ISO reconstruída com `mksquashfs -processors 1`.
+
+## 12.7 "Tahoe"
+
+- Barra superior em auto-hide com faixa de 16 px e `exclusive zone` 32 → 0
+  (`0x5a0163`), para as janelas chegarem ao topo.
+- Dock sempre visível; correção da entrada duplicada do keyfile e do
+  `gtk-decoration-layout`, com botões à direita.
+- `anymous-cleanup` remove entradas EFI extras sem apagar Ubuntu/Anymous.
+
+## 12.6 "Tahoe"
+
+- Criação das pastas XDG ausentes (`Documents`, `Downloads`, `Music`, etc.).
+- Preferências de cantos (`toggle-show-desktop`) e dock (`Direction=1`,
+  `Visibility=2`, `IconSize=37`) propagadas para skel/live/instalado.
+- Remoção do `LD_PRELOAD` legado `libwindowheader-right.so`.
+
+## 12.5 "Tahoe"
+
+- `anymous-cleanup` deixa de apagar o autologin e passa a ser idempotente na
+  NVRAM; parser de boot entries corrigido (`substr($1,5,4)`).
+
+## 12.4 "Tahoe"
+
+- Correção do segfault em `DockLayoutManager::computeAutoHideState()`
+  (`0x32687a`): check restaurado em `0x3265d2`, salto `0x326648` neutralizado.
+
+## 12.3 "Tahoe"
+
+- Restauração das libs `libmalcontent-0.so.0` e `libmalcontent-ui-1.so.1`, que
+  derrubavam a sessão para a tty2 após o autologin.

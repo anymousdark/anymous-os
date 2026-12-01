@@ -1,0 +1,169 @@
+# Anymous 12.8 "Tahoe"
+
+**Uma distro Linux leve, privada e pronta para testes de segurança — baseada em Debian 13 (trixie) e Cutefish.**
+
+Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Ventoy) ou ser instalada em disco. O foco é ter um desktop simples e rápido, com privacidade por padrão e um conjunto de ferramentas ofensivas/forenses já disponível, sem transformar o sistema em um labirinto de configs.
+
+> **Versão atual:** 12.8 "Tahoe"
+> **Base:** Debian 13 trixie + Cutefish (Wayland)
+> **Volume da ISO:** `OA_LIVE`
+> **Boot:** BIOS legado + UEFI
+
+---
+
+## Destaques da 12.8
+
+- **Barra superior removida** do compositor: as janelas usam a tela inteira, sem faixa reservada e sem painel aparecendo no topo.
+- **Dock sempre visível**, à esquerda, com os botões de janela à direita (`:minimize,maximize,close`).
+- **Waydroid 1.6.3 sob demanda:** Android em container, com imagens e dados migrados. O serviço **não arranca no boot**; abre pelo atalho “Waydroid (Anymous)” quando você quiser.
+- **Pacote maior de ferramentas de hacking e forense** (lista abaixo), mantendo zphisher, Metasploit, Nikto, rdpdump, NSA básicas e FDR SYSTEM 1.6.11.
+- **Instalador com identidade própria:** `--bootloader-id=anymous`; sem entradas `debian` sobrando no ESP.
+- **NVRAM limpa:** apenas `Boot0000 Ubuntu` e `Boot0001 Anymous`, com `BootOrder: 0001,0000`.
+- **Sessões e projeto OpenCode** preservados no sistema instalado.
+
+---
+
+## Conteúdo
+
+- Desktop Cutefish com tema MacTahoe, wallpaper próprio e Plymouth temático.
+- Navegador Chromium, KeePassXC, Monero GUI, Tor Browser, Wireshark, Helium, entre outros apps.
+- Ferramentas de rede, web, senhas, Wi-Fi, forense e Android.
+- Waydroid com Android x86_64 (imagens MAINLINE) para apps Android.
+- Sem usuários embutidos além do `live` (ISO) e do usuário criado na instalação.
+- `anymous-cleanup` idempotente: não apaga autologin e não duplica entradas EFI.
+
+### Ferramentas incluídas
+
+**Rede e reconhecimento:** nmap, masscan, netcat-openbsd, socat, tcpdump, tshark, hping3, python3-scapy, whois, bind9-dnsutils, ldnsutils, proxychains4, smbclient.
+
+**Web:** sqlmap, nikto, gobuster, ffuf, whatweb, wafw00f, dirb, wfuzz, recon-ng, sslscan, testssl.sh.
+
+**Senhas e credenciais:** hydra, medusa, john, hashcat, crunch, cewl, chntpw, fcrackzip, pdfcrack, python3-impacket, python3-pwntools.
+
+**Wi-Fi:** aircrack-ng, macchanger, reaver, bully, pixiewps, hcxdumptool, hcxtools, cowpatty, mdk4, wifite, bettercap.
+
+**Forense e engenharia reversa:** binwalk, yara, python3-yara, foremost, sleuthkit, gdb, apktool.
+
+**Android:** adb, fastboot, apktool, Waydroid.
+
+**Outros:** zphisher, Metasploit, rdpdump, dsniff, nbtscan, ettercap-text-only, NSA basics (DCP, MADCert, enigma-simulator, XORSATFilter) e FDR SYSTEM 1.6.11 via `.deb` oficial.
+
+> Use essas ferramentas apenas em sistemas que você possui ou tem autorização explícita para testar.
+
+---
+
+## Baixar e gravar
+
+A ISO **não fica neste repositório** (é grande demais e não deve ser versionada). O build gera:
+
+```text
+Anymous-12.8-amd64.iso
+```
+
+Para usar no Ventoy:
+
+1. Monte o pendrive Ventoy.
+2. Copie a ISO **como arquivo** para a raiz do pendrive. **Nunca use `dd`** para “gravar” a ISO no Ventoy.
+3. Confira o SHA256 com o arquivo `SHA256SUMS` publicado junto da release.
+4. Boot pelo menu do Ventoy e escolha `Anymous 12.8`.
+
+O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live depende dele.
+
+---
+
+## Build a partir do código
+
+### Pré-requisitos
+
+- Debian 13 (trixie) ou derivado, com `squashfs-tools`, `xorriso`, `rsync` e `git`.
+- Um rootfs já preparado em `~/anymous-root` (o script não baixa nem instala pacotes por você).
+- Uma árvore de ISO em `~/isobuild` com `isolinux/`, `boot/`, `EFI/` e `live/`.
+- `~/isohdpfx.bin` (MBR híbrido).
+- ~10 GB livres e pelo menos 3,4 GB de RAM; **não rode builds/QEMU em paralelo**.
+
+### Comando
+
+```bash
+sudo ./scripts/build-iso.sh 12.8
+```
+
+O script:
+
+1. remove cache de `.deb` e listas do APT do rootfs;
+2. gera `live/filesystem.squashfs` com `mksquashfs -processors 1`;
+3. monta a ISO híbrida com `xorriso`;
+4. calcula o SHA256 e grava `SHA256SUMS`.
+
+Se quiser copiar para o Ventoy depois:
+
+```bash
+./scripts/build-iso.sh 12.8 --ventoy /run/media/$USER/VENTOY
+```
+
+O script usa `cp`, nunca `dd`.
+
+### Patch do compositor (barra superior)
+
+O binário do Cutefish é ajustado em `MenuBarWindow::updateGeometry()` para retornar imediatamente. O script `scripts/patch-compositor.sh` localiza o símbolo, faz backup e aplica o byte `0xC3` (`ret`):
+
+```bash
+sudo ./scripts/patch-compositor.sh /caminho/para/cutefish-compositor
+```
+
+Detalhes dos offsets e do histórico ficam em [`docs/ESTADO-BUILD.md`](docs/ESTADO-BUILD.md).
+
+---
+
+## Estrutura do repositório
+
+```text
+.
+├── README.md
+├── REGRAS.md
+├── SHA256SUMS
+├── docs/
+│   ├── CHANGELOG.md
+│   └── ESTADO-BUILD.md
+└── scripts/
+    ├── build-iso.sh
+    └── patch-compositor.sh
+```
+
+Não são versionados: ISOs, `filesystem.squashfs`, rootfs, backups, `.deb` e dados pessoais.
+
+---
+
+## Waydroid
+
+O Waydroid é instalado a partir do repositório oficial (`repo.waydro.id`, trixie) e usa:
+
+- imagens em `/usr/share/waydroid-extra/images`;
+- dados de sistema em `/var/lib/waydroid`;
+- dados do usuário em `~/.local/share/waydroid`;
+- `lxc` e `iptables` como dependências.
+
+O serviço `waydroid-container.service` fica **desabilitado no boot**. Para abrir:
+
+```bash
+anymous-waydroid
+```
+
+ou use o atalho **Waydroid (Anymous)** no menu/launchpad. O script inicia o container e a sessão somente quando chamado.
+
+---
+
+## Estado, regras e histórico
+
+- [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
+- [`docs/ESTADO-BUILD.md`](docs/ESTADO-BUILD.md): estado detalhado do build, offsets do compositor e correções anteriores.
+- [`docs/CHANGELOG.md`](docs/CHANGELOG.md): resumo por versão.
+
+---
+
+## Créditos
+
+Anymous é montada sobre o trabalho de projetos incríveis: **Debian**, **CutefishOS**, **penguins-eggs**, **Waydroid**, **LineageOS/Waydroid images** e toda a comunidade de software livre.
+
+## Aviso
+
+Anymous é distribuída como está, sem garantia. As ferramentas incluídas são para uso legítimo, em ambientes próprios ou autorizados. Você é responsável pelo uso.
