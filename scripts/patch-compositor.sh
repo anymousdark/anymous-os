@@ -8,7 +8,7 @@ BIN="${1:?uso: $0 /caminho/para/cutefish-compositor}"
 [[ -f "$BIN" ]] || { echo "ERRO: não existe: $BIN" >&2; exit 1; }
 command -v nm >/dev/null || { echo "ERRO: binutils (nm) não instalado" >&2; exit 1; }
 
-ADDR="$(nm -C "$BIN" 2>/dev/null | awk '/MenuBarWindow::updateGeometry\(\)$/ {print $1; exit}')"
+ADDR="$(nm -C "$BIN" 2>/dev/null | awk '/MenuBarWindow::updateGeometry\(\)$/ {print $1; exit}')" || true
 [[ -n "$ADDR" ]] || { echo "ERRO: símbolo MenuBarWindow::updateGeometry() não encontrado" >&2; exit 1; }
 
 OFFSET=$((16#$ADDR))

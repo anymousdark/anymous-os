@@ -19,7 +19,6 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 - **Pacote maior de ferramentas de hacking e forense** (lista abaixo), mantendo zphisher, Metasploit, Nikto, rdpdump, NSA básicas e FDR SYSTEM 1.6.11.
 - **Instalador com identidade própria:** `--bootloader-id=anymous`; sem entradas `debian` sobrando no ESP.
 - **NVRAM limpa:** apenas `Boot0000 Ubuntu` e `Boot0001 Anymous`, com `BootOrder: 0001,0000`.
-- **Sessões e projeto OpenCode** preservados no sistema instalado.
 
 ---
 
@@ -58,6 +57,7 @@ A ISO **não fica neste repositório** (é grande demais e não deve ser version
 
 ```text
 Anymous-12.8-amd64.iso
+SHA256: 1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94
 ```
 
 Para usar no Ventoy:

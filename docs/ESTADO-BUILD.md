@@ -34,7 +34,7 @@ O compositor 12.3 (que crashava) ficou em
 
 - Arquivo: `~/Anymous-ISO/Anymous-12.8-amd64.iso`
 - Volume: `OA_LIVE` (**não mudar** — o boot live depende dele)
-- SHA256 (HD e pen, idênticos): _preencher após o build_
+- SHA256 (HD e pen, idênticos): `1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94`
 - Boot BIOS: `isolinux/isolinux.bin` + `isolinux/boot.cat`
 - Boot UEFI: `EFI/BOOT/efi.img`
 - `.disk/info`: `Anymous 12.8 "Tahoe" - amd64`
@@ -72,9 +72,6 @@ O compositor 12.3 (que crashava) ficou em
   `KRILL_EFI_BOOTLOADER_ID=anymous`; `EFI/debian` removido do ESP. A NVRAM
   continua apenas com `Boot0000 Ubuntu` e `Boot0001 Anymous`,
   `BootOrder: 0001,0000`.
-- **OpenCode:** sessões (`~/.local/share/opencode`) e configuração
-  (`~/.config/opencode`) copiadas para o sistema instalado; projeto
-  `~/Anymous-ISO` também copiado (sem a ISO).
 - Backup pré-12.8 e backup do compositor em `backups/`.
 
 ### Correção 12.7 (topo da janela, auto-hide e botões à direita)

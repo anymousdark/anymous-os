@@ -18,7 +18,6 @@
   fcrackzip, pdfcrack, python3-impacket, python3-pwntools e python3-yara.
 - Instalador passa a usar `--bootloader-id=anymous`; `EFI/debian` removido.
   NVRAM mantida em `Boot0000 Ubuntu` + `Boot0001 Anymous`, ordem `0001,0000`.
-- Sessões OpenCode e projeto copiados para o sistema instalado.
 - ISO reconstruída com `mksquashfs -processors 1`.
 
 ## 12.7 "Tahoe"
