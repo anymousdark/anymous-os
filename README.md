@@ -4,6 +4,8 @@
 
 Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Ventoy) ou ser instalada em disco. O foco é ter um desktop simples e rápido, com privacidade por padrão e um conjunto de ferramentas ofensivas/forenses já disponível, sem transformar o sistema em um labirinto de configs.
 
+**Repositório oficial:** <https://github.com/anymousdark/anymous-os>
+
 > **Versão atual:** 12.8 "Tahoe"
 > **Base:** Debian 13 trixie + Cutefish (Wayland)
 > **Volume da ISO:** `OA_LIVE`
@@ -84,6 +86,8 @@ O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live depen
 ### Comando
 
 ```bash
+git clone https://github.com/anymousdark/anymous-os.git
+cd anymous-os
 sudo ./scripts/build-iso.sh 12.8
 ```
 
