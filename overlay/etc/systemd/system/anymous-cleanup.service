@@ -1,0 +1,12 @@
+[Unit]
+Description=Anymous: limpeza de restos do live apos instalacao
+ConditionPathExists=!/run/live/medium
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/anymous-cleanup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

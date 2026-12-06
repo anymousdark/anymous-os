@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Baixa as partes da ISO 12.8 do GitHub, verifica os hashes, junta e confere
+# Baixa as partes da ISO 18.1 do GitHub, verifica os hashes, junta e confere
 # o SHA256 do arquivo final.
 # Uso: bash baixar-iso.sh [diretório-de-destino]
 set -euo pipefail
 
-VERSION="12.8"
+VERSION="18.1"
 REPO="anymousdark/anymous-os"
-FULL_SHA="1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94"
+FULL_SHA="727d4124be99912a3320f11fe59c22fd843c2075c22fa038193cbd752aa6f377"
 PARTS=(
-    "Anymous-12.8-amd64.iso.part1"
-    "Anymous-12.8-amd64.iso.part2"
+    "Anymous-18.1-amd64.iso.part-00"
+    "Anymous-18.1-amd64.iso.part-01"
+    "Anymous-18.1-amd64.iso.part-02"
 )
 ISO="Anymous-${VERSION}-amd64.iso"
 DEST="${1:-$PWD/anymous-${VERSION}}"

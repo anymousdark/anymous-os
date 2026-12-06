@@ -12,3 +12,5 @@ cutefish-installer.orig.bak
 *.log
 .cache/
 tmp/
+
+release-*/

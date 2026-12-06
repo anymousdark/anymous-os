@@ -1,0 +1,92 @@
+#!/bin/sh
+# Anymous 18.1 - limpeza pos-instalacao. Roda apenas fora do live.
+set -eu
+
+# NUNCA apagar /etc/cutefish-dm.conf: ele e o autologin do usuario real.
+rm -f /etc/sudoers.d/00-live
+
+# Repara o grub.cfg da entrada Anymous. Se ele foi copiado de outra ESP ou da
+# Ventoy, pode apontar para um UUID antigo e deixar o sistema sem arranque.
+if [ -d /boot/efi/EFI/anymous ] && command -v findmnt >/dev/null 2>&1; then
+  ROOT_UUID=$(awk '$2=="/" && $1 ~ /^UUID=/ {sub(/^UUID=/,"",$1); print $1; exit}' /etc/fstab 2>/dev/null || true)
+  [ -n "$ROOT_UUID" ] || ROOT_UUID=$(findmnt -no UUID / 2>/dev/null || true)
+  if [ -n "$ROOT_UUID" ]; then
+    cat > /boot/efi/EFI/anymous/grub.cfg <<EOF
+search.fs_uuid $ROOT_UUID root
+set prefix=(\$root)'/boot/grub'
+configfile \$prefix/grub.cfg
+EOF
+  fi
+fi
+
+count=$(getent passwd | awk -F: '$3 >= 1000 && $3 < 65534 { c++ } END { print c+0 }')
+if [ "$count" -gt 1 ] && getent passwd live >/dev/null 2>&1; then
+  userdel -r live 2>/dev/null || true
+fi
+
+# NVRAM: a entrada "Ubuntu" apontava para \EFI\ubuntu\shimx64.efi, que nao
+# existe, e a "Anymous (fallback)" apontava para a particao de dados em vez da
+# ESP. Isto deixava o arranque a depender do fallback do firmware.
+if command -v efibootmgr >/dev/null 2>&1; then
+  ESP_SRC=$(findmnt -rno SOURCE /boot/efi 2>/dev/null || true)
+  if [ -n "$ESP_SRC" ]; then
+    DISK=$(lsblk -no PKNAME "$ESP_SRC" 2>/dev/null | head -1)
+    PART=$(cat "/sys/class/block/$(basename "$ESP_SRC")/partition" 2>/dev/null || true)
+
+    if [ -n "$DISK" ] && [ -n "$PART" ]; then
+      list_entries() {
+        efibootmgr -v 2>/dev/null | awk '
+          /^Boot[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]/ {
+            line = $0
+            num = substr($1, 5, 4)
+            sub(/^Boot[0-9A-Fa-f]+[*]?[[:space:]]*/, "", line)
+            name = line
+            sub(/[[:space:]]+HD\(.*/, "", name)
+            # Só o caminho do dispositivo, sem separadores, para o shell
+            # conseguir comparar a partição certa (a linha do efibootmgr
+            # original também tem um TAB entre o nome e o caminho).
+            dev = line
+            if (match(line, /HD\(.*/) > 0)
+              dev = substr(line, RSTART)
+            print num "\t" name "\t" dev
+          }'
+      }
+
+      # Remove apenas o que esta errado: "Ubuntu" e a fallback noutra particao.
+      list_entries | while IFS="$(printf '\t')" read -r num name line; do
+        [ -n "$num" ] || continue
+        remove=0
+        [ "$name" = "Ubuntu" ] && remove=1
+        if [ "$name" = "Anymous (fallback)" ]; then
+          case "$line" in
+            *"HD($PART,"*) remove=0 ;;
+            *) remove=1 ;;
+          esac
+        fi
+        [ "$remove" = "1" ] && efibootmgr -b "$num" -B >/dev/null 2>&1 || true
+      done
+
+      list_entries > /tmp/anymous-efi.$$
+      have_main=$(awk -F'\t' '$2 == "Anymous" { print "yes"; exit }' /tmp/anymous-efi.$$)
+      have_fallback=$(awk -F'\t' -v part="$PART" '$2 == "Anymous (fallback)" && $3 ~ ("HD\\(" part ",") { print "yes"; exit }' /tmp/anymous-efi.$$)
+
+      [ -n "$have_main" ] || efibootmgr -c -d "/dev/$DISK" -p "$PART" \
+        -L "Anymous" -l '\EFI\anymous\shimx64.efi' >/dev/null 2>&1 || true
+      [ -n "$have_fallback" ] || efibootmgr -c -d "/dev/$DISK" -p "$PART" \
+        -L "Anymous (fallback)" -l '\EFI\BOOT\BOOTX64.EFI' >/dev/null 2>&1 || true
+
+      list_entries > /tmp/anymous-efi.$$
+      main_n=$(awk -F'\t' '$2 == "Anymous" { print $1; exit }' /tmp/anymous-efi.$$)
+      fall_n=$(awk -F'\t' -v part="$PART" '$2 == "Anymous (fallback)" && $3 ~ ("HD\\(" part ",") { print $1; exit }' /tmp/anymous-efi.$$)
+      rm -f /tmp/anymous-efi.$$
+
+      if [ -n "$main_n" ] && [ -n "$fall_n" ]; then
+        efibootmgr -o "$main_n,$fall_n" >/dev/null 2>&1 || true
+      elif [ -n "$main_n" ]; then
+        efibootmgr -o "$main_n" >/dev/null 2>&1 || true
+      fi
+    fi
+  fi
+fi
+
+exit 0

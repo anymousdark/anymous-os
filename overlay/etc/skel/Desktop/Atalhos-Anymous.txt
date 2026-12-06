@@ -1,0 +1,60 @@
+ANYMOUS 0.1 "TAHOE" — ATALHOS DE TECLADO
+======================================
+
+A barra superior foi removida. O menu de aplicativos agora abre com a tecla
+Super (a tecla com o logo do Windows), e os atalhos abaixo cobrem o uso diário
+sem mouse.
+
+ABRIR APPS
+  Super (soltar) ......... Launchpad: pesquise e abra qualquer app
+  Super + E .............. Arquivos (Nautilus)
+  Super + T .............. Terminal
+  Super + I .............. Configurações
+  Super + B .............. Chromium
+
+SISTEMA
+  Super + L .............. Bloquear a tela
+  Super + D .............. Mostrar a área de trabalho
+  Ctrl + Super + V ....... Histórico da área de transferência
+  Ctrl + Super + Q ....... Bloquear a tela (estilo macOS)
+  Print .................. Modo de captura de tela
+  Shift + Print .......... Captura de tela
+  Super + Shift + 3 ...... Captura de tela
+  Super + Shift + 4 ...... Captura de uma área
+  Super + Shift + 5 ...... Modo de captura/gravação
+  Ctrl + Super + Shift + 3 ... Captura para a área de transferência
+  Ctrl + Super + Shift + 4 ... Captura de área para a área de transferência
+
+JANELAS
+  Super + Tab ............ Próxima janela
+  Super + Shift + Tab .... Janela anterior
+  Super + Q .............. Fechar o aplicativo
+  Super + H .............. Ocultar o aplicativo
+  Super + Alt + H ........ Ocultar os outros aplicativos
+  Super + M .............. Minimizar a janela
+  Ctrl + Super + ↑ ....... Maximizar ou restaurar
+  Ctrl + Super + ← / → ... Encaixar à esquerda / direita
+  Ctrl + Super + F ....... Tela cheia
+  Ctrl + Super + M ....... Mover a janela para o outro monitor
+  Ctrl + ↑ ............... Visão geral (todas as janelas)
+  Ctrl + Super + A ....... Janela em todas as áreas de trabalho
+
+ÁREAS DE TRABALHO (DESKS)
+  Ctrl + Super + [ / ] ... Área anterior / próxima
+  Ctrl + Super + Shift + [ / ] ... Mover a janela para a área anterior / próxima
+  Ctrl + Super + 1 .. 8 .. Ir para a área 1 .. 8
+  Ctrl + Super + = ....... Criar uma área
+  Ctrl + Super + - ....... Remover a área atual
+
+SOM, BRILHO E MÍDIA
+  Teclas de volume, mudo, brilho, play/pause, próximo/anterior, etc.
+
+COMO VOLTAR A MOSTRAR A BARRA SUPERIOR
+  Edite ~/.config/cutefish/shell.conf e mude:
+      [MenuBar]
+      Hidden=false
+  Depois saia e entre na sessão novamente.
+
+Dica: em Configurações > Teclado > Atalhos de teclado você pode ver e alterar
+os atalhos do compositor. Os atalhos de apps (Super+E/T/I/B) são fixos nesta
+versão.

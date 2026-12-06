@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Anymous
+Description=Anymous boot splash with glowing A and green LEDs
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/anymous
+ScriptFile=/usr/share/plymouth/themes/anymous/anymous.script

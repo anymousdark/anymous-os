@@ -1,0 +1,37 @@
+#!/bin/sh
+# Anymous - normaliza decoracao e preferencias do Cutefish.
+# Uso: anymous-fix-ui /home/utilizador [/etc/skel ...]
+set -eu
+
+if [ "$(id -u)" -ne 0 ]; then
+    echo "anymous-fix-ui: execute como root" >&2
+    exit 1
+fi
+
+for h in "$@"; do
+    [ -d "$h" ] || continue
+    uid=$(stat -c '%u' "$h")
+    gid=$(stat -c '%g' "$h")
+
+    # Botoes de janela a direita: keyfile do GLib + GTK3/GTK4.
+    /usr/local/bin/anymous-session-fix "$h" || true
+
+    shell_conf="$h/.config/cutefish/shell.conf"
+    if [ -f "$shell_conf" ]; then
+        sed -i 's/^Direction=.*/Direction=1/; s/^Visibility=.*/Visibility=0/' "$shell_conf"
+        grep -q '^Direction=' "$shell_conf" || sed -i '/^\[Dock\]/a Direction=1' "$shell_conf"
+        grep -q '^Visibility=' "$shell_conf" || sed -i '/^\[Dock\]/a Visibility=0' "$shell_conf"
+    fi
+
+    comp_conf="$h/.config/cutefish/compositor.conf"
+    if [ -f "$comp_conf" ]; then
+        sed -i 's/^TopLeft=.*/TopLeft=toggle-show-desktop/; s/^TopRight=.*/TopRight=toggle-show-desktop/' "$comp_conf"
+        grep -q '^TopLeft=' "$comp_conf" || sed -i '/^\[HotCorners\]/a TopLeft=toggle-show-desktop' "$comp_conf"
+        grep -q '^TopRight=' "$comp_conf" || sed -i '/^\[HotCorners\]/a TopRight=toggle-show-desktop' "$comp_conf"
+    fi
+
+    chown -R "$uid:$gid" "$h/.config/glib-2.0" "$h/.config/gtk-3.0" \
+        "$h/.config/gtk-4.0" "$h/.config/cutefish" 2>/dev/null || true
+done
+
+exit 0

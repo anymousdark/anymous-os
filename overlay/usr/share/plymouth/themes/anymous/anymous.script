@@ -1,0 +1,115 @@
+/*
+    Anymous Plymouth - simples e robusto
+    Dragao Kali em verde, LEDs e barra de progresso.
+*/
+
+Window.SetBackgroundTopColor (0, 0, 0);
+Window.SetBackgroundBottomColor (0.01, 0.03, 0.02);
+
+background.image = Image("background.png").Scale(Window.GetWidth(), Window.GetHeight());
+background.sprite = Sprite(background.image);
+background.sprite.SetPosition (0, 0, -1000);
+
+logo.image = Image("logo.png").Scale(480, 360);
+logo.sprite = Sprite(logo.image);
+logo.x = Window.GetWidth() / 2 - logo.image.GetWidth() / 2;
+logo.y = Window.GetHeight() / 2 - logo.image.GetHeight() / 2 - 40;
+logo.sprite.SetPosition (logo.x, logo.y, 10000);
+
+led.image = Image("led-on.png");
+led.sprite = Sprite(led.image);
+led.sprite.SetPosition (Window.GetWidth() / 2 - led.image.GetWidth() / 2,
+                        logo.y + logo.image.GetHeight() + 28, 10000);
+
+bar.width = 520;
+bar.height = 8;
+bar.x = Window.GetWidth() / 2 - bar.width / 2;
+bar.y = logo.y + logo.image.GetHeight() + 72;
+
+bar_bg.sprite = Sprite(Image("bar-bg.png").Scale(bar.width, bar.height));
+bar_bg.sprite.SetPosition (bar.x, bar.y, 9999);
+
+bar_fill.image = Image("bar-fill.png");
+bar_fill.sprite = Sprite(bar_fill.image.Scale(1, bar.height));
+bar_fill.sprite.SetPosition (bar.x, bar.y, 10000);
+
+global.progress = 0;
+
+fun progress_callback (duration, progress) {
+    if (progress < 0.01) progress = 0.01;
+    if (progress > 1) progress = 1;
+    global.progress = progress;
+    bar_fill.sprite.SetImage (bar_fill.image.Scale(bar.width * progress, bar.height));
+}
+Plymouth.SetBootProgressFunction (progress_callback);
+
+/* dialogo de senha */
+status = "normal";
+
+fun dialog_setup()
+{
+    box.image = Image("box.png");
+    lock.image = Image("lock.png");
+    entry.image = Image("entry.png");
+    box.sprite = Sprite(box.image);
+    box.x = Window.GetWidth()  / 2 - box.image.GetWidth() / 2;
+    box.y = Window.GetHeight() / 2 - box.image.GetHeight() / 2;
+    box.sprite.SetPosition(box.x, box.y, 10000);
+    lock.sprite = Sprite(lock.image);
+    lock.x = box.x + box.image.GetWidth()/2 - (lock.image.GetWidth() + entry.image.GetWidth()) / 2;
+    lock.y = box.y + box.image.GetHeight()/2 - lock.image.GetHeight()/2;
+    lock.sprite.SetPosition(lock.x, lock.y, 10001);
+    entry.sprite = Sprite(entry.image);
+    entry.x = lock.x + lock.image.GetWidth();
+    entry.y = box.y + box.image.GetHeight()/2 - entry.image.GetHeight()/2;
+    entry.sprite.SetPosition(entry.x, entry.y, 10001);
+    global.dialog.box = box;
+    global.dialog.lock = lock;
+    global.dialog.entry = entry;
+    global.dialog.bullet_image = Image("bullet.png");
+    dialog_opacity (1);
+}
+
+fun dialog_opacity (opacity)
+{
+    dialog.box.sprite.SetOpacity (opacity);
+    dialog.lock.sprite.SetOpacity (opacity);
+    dialog.entry.sprite.SetOpacity (opacity);
+    for (index = 0; dialog.bullet[index]; index++)
+        dialog.bullet[index].sprite.SetOpacity (opacity);
+}
+
+fun display_normal_callback ()
+{
+    global.status = "normal";
+    if (global.dialog) dialog_opacity (0);
+}
+
+fun display_password_callback (prompt, bullets)
+{
+    global.status = "password";
+    if (!global.dialog) dialog_setup(); else dialog_opacity (1);
+    for (index = 0; dialog.bullet[index] || index < bullets; index++)
+    {
+        if (!dialog.bullet[index])
+        {
+            dialog.bullet[index].sprite = Sprite(dialog.bullet_image);
+            dialog.bullet[index].x = dialog.entry.x + index * dialog.bullet_image.GetWidth();
+            dialog.bullet[index].y = dialog.entry.y + dialog.entry.image.GetHeight() / 2 - dialog.bullet_image.GetHeight() / 2;
+            dialog.bullet[index].sprite.SetPosition(dialog.bullet[index].x, dialog.bullet[index].y, 10002);
+        }
+        if (index < bullets) dialog.bullet[index].sprite.SetOpacity(1);
+        else dialog.bullet[index].sprite.SetOpacity(0);
+    }
+}
+
+Plymouth.SetDisplayNormalFunction (display_normal_callback);
+Plymouth.SetDisplayPasswordFunction (display_password_callback);
+
+message_sprite = Sprite();
+message_sprite.SetPosition (10, 10, 10000);
+fun message_callback (text)
+{
+    message_sprite.SetImage (Image.Text(text, 1, 1, 1));
+}
+Plymouth.SetMessageFunction (message_callback);

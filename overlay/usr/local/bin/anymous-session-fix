@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+# Anymous - mantem os botoes de janela no lado direito dos apps GTK.
+# Roda no login do usuario e de novo sempre que o cutefish-core reescrever
+# as configuracoes com o layout antigo (botoes a esquerda).
+
+import os
+import re
+import sys
+
+LAYOUT = ":minimize,maximize,close"
+WM_GROUP = re.compile(r"^\[org[./]gnome[./]desktop[./]wm[./]preferences\]\s*$")
+
+
+def write_if_changed(path, text):
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            if handle.read() == text:
+                return False
+    except FileNotFoundError:
+        pass
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".anymous-tmp"
+    with open(tmp, "w", encoding="utf-8") as handle:
+        handle.write(text)
+    os.replace(tmp, path)
+    return True
+
+
+def fix_keyfile(home):
+    path = os.path.join(home, ".config/glib-2.0/settings/keyfile")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = []
+
+    kept = []
+    skip = False
+    for line in lines:
+        if WM_GROUP.match(line):
+            skip = True
+            continue
+        if line.startswith("["):
+            skip = False
+        if not skip:
+            kept.append(line)
+    while kept and not kept[-1].strip():
+        kept.pop()
+    # O backend keyfile do GLib usa o caminho do schema com barras; com
+    # pontos a chave e ignorada e o GTK volta ao padrao (appmenu:close).
+    kept += ["[org/gnome/desktop/wm/preferences]",
+             "button-layout='%s'" % LAYOUT]
+    return write_if_changed(path, "\n".join(kept) + "\n")
+
+
+def fix_gtk(path):
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            lines = handle.read().splitlines()
+    except FileNotFoundError:
+        lines = ["[Settings]"]
+    if "[Settings]" not in lines:
+        lines.insert(0, "[Settings]")
+
+    out = []
+    inserted = False
+    for line in lines:
+        if line.startswith("gtk-decoration-layout"):
+            continue
+        out.append(line)
+        if not inserted and line.strip() == "[Settings]":
+            out.append("gtk-decoration-layout=%s" % LAYOUT)
+            inserted = True
+    return write_if_changed(path, "\n".join(out) + "\n")
+
+
+def main():
+    # Com um argumento, normaliza a pasta indicada (usado pelo root em
+    # /etc/skel e nas casas dos utilizadores); sem ele, usa $HOME.
+    home = sys.argv[1] if len(sys.argv) > 1 else (os.environ.get("HOME") or "")
+    if not home or not os.path.isdir(home) or os.geteuid() == 0 and home == "/root":
+        return 0
+    changed = fix_keyfile(home)
+    for name in ("gtk-3.0", "gtk-4.0"):
+        changed = fix_gtk(os.path.join(home, ".config", name, "settings.ini")) or changed
+    # Uma linha so quando algo mudou, util para o journal.
+    if changed:
+        print("anymous-session-fix: botoes de janela movidos para a direita")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

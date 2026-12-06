@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Waydroid (Anymous)
+Comment=Android sob demanda - nao arranca no boot
+Exec=/usr/local/bin/anymous-waydroid
+Icon=waydroid
+Terminal=true
+Categories=Utility;X-WayDroid-App;

@@ -1,4 +1,8 @@
-# Anymous 12.8 "Tahoe" — estado de build
+# Anymous 12.8 "Tahoe" — estado de build (histórico)
+
+> **Documento histórico da 12.8.** O estado atual da 18.1 está em
+> [`ESTADO-BUILD-18.1.md`](ESTADO-BUILD-18.1.md). As regras de publicação
+> foram atualizadas em `../REGRAS.md`.
 
 Distro leve, privada e segura, baseada em **Debian 13 trixie + Cutefish**.
 ISO híbrida BIOS/UEFI, pensada para Ventoy.

@@ -4,9 +4,9 @@
 # Requer: squashfs-tools, xorriso, rootfs preparado e ~/isobuild.
 set -euo pipefail
 
-VERSION="${1:-12.8}"
+VERSION="${1:-18.1}"
 if [[ "$VERSION" == --* ]]; then
-    VERSION="12.8"
+    VERSION="18.1"
 else
     shift || true
 fi

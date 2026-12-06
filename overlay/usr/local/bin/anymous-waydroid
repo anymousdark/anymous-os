@@ -1,0 +1,29 @@
+#!/bin/sh
+# Anymous 18.1 - inicia o Waydroid apenas quando o utilizador pede.
+# O servico waydroid-container fica desativado no boot; o D-Bus/atalho
+# arranca-o sob demanda.
+set -eu
+
+if ! systemctl is-active --quiet waydroid-container.service 2>/dev/null; then
+    if [ "$(id -u)" -eq 0 ]; then
+        systemctl start waydroid-container.service
+    else
+        sudo systemctl start waydroid-container.service
+    fi
+fi
+
+i=0
+while [ "$i" -lt 30 ]; do
+    if waydroid status 2>/dev/null | grep -q '^Container:.*RUNNING'; then
+        break
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+
+if ! waydroid status 2>/dev/null | grep -q '^Session:.*RUNNING'; then
+    waydroid session start >/tmp/anymous-waydroid-session.log 2>&1 &
+    sleep 3
+fi
+
+exec waydroid show-full-ui

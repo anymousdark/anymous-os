@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Anymous - botões de janela à direita
+Comment=Corrige o layout das decorações GTK no login
+Exec=/usr/local/bin/anymous-session-fix
+Terminal=false
+NoDisplay=true
+Hidden=false
+X-GNOME-Autostart-enabled=true

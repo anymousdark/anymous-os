@@ -1,0 +1,23 @@
+#!/bin/sh
+# Anymous 18.1 - ajustes do primeiro arranque do sistema instalado.
+set -eu
+
+# Repara EFI/GRUB e remove restos do live (roda apenas fora do live).
+/usr/local/sbin/anymous-cleanup || true
+
+# Aplica o layout de janelas (botoes a direita) nas casas ja existentes.
+for h in /home/*; do
+    [ -d "$h" ] || continue
+    /usr/local/sbin/anymous-fix-ui "$h" >/dev/null 2>&1 || true
+done
+[ -d /etc/skel ] && /usr/local/sbin/anymous-fix-ui /etc/skel >/dev/null 2>&1 || true
+
+# Botoes dos apps Cutefish a direita: garante o pre-carregamento da correcao.
+PRELOAD=/usr/local/lib/anymous/libcutefish-right.so
+if [ -f "$PRELOAD" ]; then
+    grep -qxF "$PRELOAD" /etc/ld.so.preload 2>/dev/null ||
+        echo "$PRELOAD" >> /etc/ld.so.preload
+fi
+
+touch /etc/anymous-firstboot-done
+exit 0

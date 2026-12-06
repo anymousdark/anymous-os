@@ -1,5 +1,31 @@
 # Changelog — Anymous
 
+## 18.1 "Tahoe" — 06/12/2026
+
+- Botões de janela à direita no Qt, no GTK 3/4 e nos aplicativos do Cutefish.
+- Correção dos apps Cutefish via `LD_PRELOAD`
+  (`libcutefish-right.so`), substituindo apenas `WindowHeader::layout()`;
+  sem recompilar o toolkit ou o Skia.
+- Barra superior removida; dock sempre visível e menu de aplicativos pela
+  tecla Super.
+- Chromium removido da imagem; Helium 0.22.7.1 mantido como navegador padrão.
+- `anymous-firstboot.service` ajustado com
+  `ConditionKernelCommandLine=!boot=live` e `Before=display-manager.service`.
+- `anymous-cleanup` corrigido para ler o `efibootmgr` com nome e dispositivo
+  separados por TAB; entradas EFI reparadas.
+- EFI final: apenas `Boot0000 Anymous` e `Boot0001 Anymous (fallback)`, ambos
+  na ESP, ordem `0000,0001`. Entrada "Ubuntu" inválida removida.
+- Menu GRUB limpo, apenas com Anymous.
+- Versão 18.1 aplicada em `os-release`, `issue`, `issue.net`, `lsb-release`,
+  `motd`, `generate-menus.sh`, unidade firstboot e comentários dos scripts.
+- ISO reconstruída com `live-boot`, `live-config` e `live-tools`; a build
+  anterior reiniciava no boot por falta desses pacotes no initramfs.
+- Boot validado no QEMU/KVM até o `cutefish-dm`, com autologin do usuário
+  `live`.
+- ISO final: 4.359.979.008 bytes, SHA-256
+  `727d4124be99912a3320f11fe59c22fd843c2075c22fa038193cbd752aa6f377`,
+  publicada em 3 partes na release `v18.1`.
+
 ## 12.8 "Tahoe" — 01/12/2026
 
 - Barra superior do Cutefish removida por patch em

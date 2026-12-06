@@ -19,14 +19,18 @@
 - Após remover de vez a barra superior, migrar o Waydroid, instalar as novas
   ferramentas, corrigir o `bootloader-id` e mover projeto/sessões OpenCode, a
   versão passou a ser **12.8**.
+- Após mover os botões dos apps Cutefish para a direita via `LD_PRELOAD`,
+  remover o Chromium, manter o Helium, corrigir o EFI/GRUB e reconstruir a ISO
+  com `live-boot`, a versão passou a ser **18.1**.
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**
 - Quando uma nova rodada de mudanças começar, bump novamente (ex.: 12.8 → 12.9 / 13.1).
 
 ## Regras gerais que permanecem
 
-- **GitHub:** publicação autorizada em 01/12/2026, mas **somente fonte, scripts e
-  documentação**. Nunca subir ISO, `filesystem.squashfs`, rootfs, backups, `.deb`
-  ou dados pessoais. Não publicar sem nova autorização explícita.
+- **GitHub:** publicação autorizada em 01/12/2026 e ampliada em 06/12/2026 para
+  incluir a ISO 18.1 em partes na release `v18.1`. O Git guarda fonte, scripts,
+  documentação e hashes; a ISO fica nos assets da release. Nunca subir
+  `filesystem.squashfs`, rootfs, backups, `.deb` ou dados pessoais.
 - ISO final sempre na Ventoy **como arquivo** (nunca `dd`), com volume `OA_LIVE`.
 - README e hash sempre atualizados junto com a ISO final.
 - Barra superior: **removida** (`MenuBarWindow::updateGeometry()` começa com
@@ -34,14 +38,17 @@
   `exclusive zone`.
 - Dock: sempre visível (`Dock/Visibility=0`), sem novos patches no compositor;
   `Dock/Direction=1`, `IconSize=37`, `GlassTint≈0.1633`.
-- Botões de janela: `:minimize,maximize,close` (direita) em keyfile, GTK3, GTK4 e
-  dconf; nunca manter uma segunda entrada duplicada de
-  `[org/gnome/desktop/wm/preferences]` com `close,minimize,maximize:`.
-- Preservar `/dev/sda1` (Ubuntu), `/dev/sda2` (Anymous, label `Cutefish`) e `/dev/sda3` (EFI).
-- NVRAM apenas `Boot0000 Ubuntu` e `Boot0001 Anymous`, `BootOrder: 0001,0000`.
-  Limpeza usa `awk '... {print substr($1,5,4)}'` — nunca `$2` (campo vazio) nem
-  `sub(/^Boot/,"")` (deixava o `*` em `0000*`). A limpeza remove só entradas extras,
-  preservando `Boot0000 Ubuntu`/`Boot0001 Anymous`.
+- Botões de janela: `:minimize,maximize,close` (direita) em keyfile, GTK3, GTK4
+  e nos apps Cutefish via `libcutefish-right.so`; nunca manter uma segunda
+  entrada duplicada de `[org/gnome/desktop/wm/preferences]` com
+  `close,minimize,maximize:`.
+- ISO sempre com `live-boot`, `live-config` e `live-tools` no initramfs e no
+  squashfs; sem `scripts/live` a ISO reinicia no boot.
+- Navegador padrão: **Helium**. Chromium não faz parte da 18.1.
+- Preservar as partições existentes; não reparticionar sem confirmação explícita.
+- NVRAM da 18.1: apenas `Boot0000 Anymous` e `Boot0001 Anymous (fallback)`,
+  ambos na ESP, `BootOrder: 0000,0001`. A entrada "Ubuntu" inválida foi removida.
+  A limpeza lê o `efibootmgr` com nome e dispositivo separados por TAB.
 - Ferramentas obrigatórias: zphisher, metasploit, nikto, rdpdump, NSA básicas e FDR 1.6.11 via `.deb`. Sem Ghidra.
 - Waydroid: pacote 1.6.3, imagens/dados migrados e serviço **desabilitado no boot**.
   O utilizador arranca com `anymous-waydroid`; não ativar
