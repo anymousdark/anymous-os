@@ -118,12 +118,14 @@ O script atualiza o initramfs, remove `/etc/anymous-firstboot-done`, roda
 
 - Boot do ISO em QEMU/KVM (2 GB RAM, 2 vCPUs) com `-no-reboot`, kernel e
   initrd do ISO e `console=ttyS0`: chegou a `anymous login` e a
-  `cutefish-dm.service` sem panic e sem reinício.
+  `cutefish-dm.service` sem panic e sem reinício (validado na 18.1-r2; a
+  18.1-r3 mantém a mesma pilha de boot e foi validada estruturalmente).
 - ISO montada: `EFI/BOOT/grub.cfg` presente (procura o volume `OA_LIVE`),
   `scripts/live` no initrd, `anymous-cleanup` corrigido no squashfs
-  (SHA-256 igual ao instalado), Chromium ausente.
+  (SHA-256 igual ao instalado), Chromium ausente e sem
+  `/var/lib/waydroid/images`.
 - `os-release` no squashfs aponta para `anymousdark/anymous-os`.
-- Três partes geradas com 1900 MiB, hashes conferidos e junção com o
+- Duas partes geradas com 1900 MiB, hashes conferidos e junção com o
   SHA-256 esperado.
 - Sistema instalado: stubs presentes, NVRAM sem entradas de outros sistemas,
   boot estável desde 08:57.
