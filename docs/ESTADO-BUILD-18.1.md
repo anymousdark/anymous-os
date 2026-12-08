@@ -58,10 +58,12 @@ apt-get install -y live-boot live-boot-initramfs-tools live-config live-tools
 update-initramfs -u -k all
 ```
 
-Verificação obrigatória antes de gerar a ISO:
+Verificação obrigatória antes de gerar a ISO (sem `grep -q`: com `pipefail` o
+fecho do pipe faz o `lsinitramfs` receber SIGPIPE e a verificação falha com
+falso negativo — corrigido na 18.1-r2):
 
 ```bash
-lsinitramfs /boot/initrd.img-$(uname -r) | grep -qx scripts/live
+lsinitramfs /boot/initrd.img-$(uname -r) | grep -x scripts/live >/dev/null
 ```
 
 A ISO foi testada no QEMU/KVM com `boot=live components console=ttyS0` e
