@@ -1,5 +1,29 @@
 # Changelog — Anymous
 
+## 18.1-r2 "Tahoe" — 08/12/2026
+
+- Corrigido o reinício na entrada de fallback: a ESP instalada não tinha
+  `EFI/BOOT/grub.cfg`. Se o firmware usasse `\EFI\BOOT\BOOTX64.EFI`, o GRUB
+  não encontrava a configuração e o HP reiniciava com "Reset System".
+- `anymous-cleanup` passa a escrever, de forma atómica, o stub com o UUID real
+  da raiz (`findmnt`) tanto em `EFI/anymous/grub.cfg` como em
+  `EFI/BOOT/grub.cfg`. O stub antigo em `EFI/BOOT` não existia.
+- O template do instalador (`install.bash.tmpl`) cria o stub em `EFI/anymous`
+  quando o `grub-install` não o escreve e copia-o para `EFI/BOOT`, antes do
+  `update-grub`.
+- Corrigida a verificação de `scripts/live` no initramfs: `grep -q` fechava o
+  pipe e, com `pipefail`, o `lsinitramfs` recebia SIGPIPE; a build abortava
+  com falso negativo mesmo com o `live-boot` presente.
+- `os-release` e `usr/lib/os-release` com `HOME_URL`/`SUPPORT_URL` do
+  repositório oficial `anymousdark/anymous-os`.
+- Sistema instalado validado: `EFI/anymous/grub.cfg` e `EFI/BOOT/grub.cfg`
+  presentes, `grub-script-check` sem erros, NVRAM `0000,0001`, boot estável.
+- ISO 18.1-r2 gerada com `penguins-eggs`: 4.551.966.720 bytes, SHA-256
+  `0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34`,
+  publicada em 3 partes na release `v18.1-r2`.
+- Validada em QEMU/KVM com `-no-reboot`: chegou ao sistema live sem panic e
+  sem reinício; `EFI/BOOT/grub.cfg` e `scripts/live` presentes na ISO.
+
 ## 18.1 "Tahoe" — 06/12/2026
 
 - Botões de janela à direita no Qt, no GTK 3/4 e nos aplicativos do Cutefish.

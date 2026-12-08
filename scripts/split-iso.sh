@@ -3,7 +3,7 @@
 # Releases) e grava os hashes na raiz do repositório.
 set -euo pipefail
 
-VERSION="18.1"
+VERSION="18.1-r2"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ISO="${1:-/home/eggs/Anymous-${VERSION}-amd64.iso}"
 OUT="${2:-$REPO_DIR/release-${VERSION}}"
@@ -14,8 +14,9 @@ NAME=$(basename "$ISO")
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-# 1400 MiB por parte: 4,06 GiB cabem em 3 partes, todas abaixo de 2 GB.
-split -b 1400M -d -a 2 --numeric-suffixes=0 "$ISO" "$OUT/$NAME.part-"
+# 1900 MiB por parte: a ISO de 4,24 GiB cabe em 3 partes, todas abaixo do
+# limite de 2 GiB por asset do GitHub Releases.
+split -b 1900M -d -a 2 --numeric-suffixes=0 "$ISO" "$OUT/$NAME.part-"
 
 cd "$OUT"
 sha256sum "$NAME".part-* > "$REPO_DIR/SHA256SUMS.parts"

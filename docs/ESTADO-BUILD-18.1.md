@@ -1,5 +1,8 @@
 # Anymous 18.1 "Tahoe" — estado de build
 
+> **Revisão atual:** 18.1-r2 — ver `ESTADO-BUILD-18.1-r2.md` para a correção
+> do reset de fallback e a ISO publicada.
+
 Distro leve, privada e segura, baseada em **Debian 13.8 trixie + Cutefish**.
 ISO híbrida BIOS/UEFI, pensada para Ventoy.
 

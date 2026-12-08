@@ -22,6 +22,9 @@
 - Após mover os botões dos apps Cutefish para a direita via `LD_PRELOAD`,
   remover o Chromium, manter o Helium, corrigir o EFI/GRUB e reconstruir a ISO
   com `live-boot`, a versão passou a ser **18.1**.
+- Após corrigir o boot de fallback (stub `EFI/BOOT/grub.cfg` ausente), o falso
+  negativo do `lsinitramfs` na build e reconstruir a ISO, a versão passou a ser
+  **18.1-r2** (release `v18.1-r2`).
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**
 - Quando uma nova rodada de mudanças começar, bump novamente (ex.: 12.8 → 12.9 / 13.1).
 

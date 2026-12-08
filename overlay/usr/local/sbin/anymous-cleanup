@@ -5,17 +5,30 @@ set -eu
 # NUNCA apagar /etc/cutefish-dm.conf: ele e o autologin do usuario real.
 rm -f /etc/sudoers.d/00-live
 
-# Repara o grub.cfg da entrada Anymous. Se ele foi copiado de outra ESP ou da
-# Ventoy, pode apontar para um UUID antigo e deixar o sistema sem arranque.
-if [ -d /boot/efi/EFI/anymous ] && command -v findmnt >/dev/null 2>&1; then
-  ROOT_UUID=$(awk '$2=="/" && $1 ~ /^UUID=/ {sub(/^UUID=/,"",$1); print $1; exit}' /etc/fstab 2>/dev/null || true)
-  [ -n "$ROOT_UUID" ] || ROOT_UUID=$(findmnt -no UUID / 2>/dev/null || true)
+# Repara o grub.cfg da entrada principal e da entrada de fallback. A entrada
+# \EFI\BOOT\BOOTX64.EFI tambem precisa do seu grub.cfg; sem ele o firmware cai
+# no fallback, o GRUB nao encontra a configuracao e o HP reinicia com
+# "Reset System". O UUID vem do sistema montado (mais confiavel que o fstab).
+if command -v findmnt >/dev/null 2>&1 && findmnt -rn /boot/efi >/dev/null 2>&1; then
+  ROOT_UUID=$(findmnt -no UUID / 2>/dev/null || true)
+  [ -n "$ROOT_UUID" ] || ROOT_UUID=$(awk '$2=="/" && $1 ~ /^UUID=/ {sub(/^UUID=/,"",$1); print $1; exit}' /etc/fstab 2>/dev/null || true)
   if [ -n "$ROOT_UUID" ]; then
-    cat > /boot/efi/EFI/anymous/grub.cfg <<EOF
-search.fs_uuid $ROOT_UUID root
-set prefix=(\$root)'/boot/grub'
-configfile \$prefix/grub.cfg
-EOF
+    write_grub_stub() {
+      dir=$1
+      [ -d "$dir" ] || return 0
+      tmp=$(mktemp "$dir/.grub.cfg.XXXXXX" 2>/dev/null) || return 0
+      {
+        printf 'search.fs_uuid %s root\n' "$ROOT_UUID"
+        printf '%s\n' "set prefix=(\$root)'/boot/grub'"
+        printf '%s\n' 'configfile $prefix/grub.cfg'
+      } > "$tmp" || { rm -f "$tmp"; return 1; }
+      chmod 0644 "$tmp" 2>/dev/null || true
+      mv -f "$tmp" "$dir/grub.cfg" 2>/dev/null || { rm -f "$tmp"; return 1; }
+    }
+    write_grub_stub /boot/efi/EFI/anymous || true
+    if [ -f /boot/efi/EFI/BOOT/BOOTX64.EFI ]; then
+      write_grub_stub /boot/efi/EFI/BOOT || true
+    fi
   fi
 fi
 

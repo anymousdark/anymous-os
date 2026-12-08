@@ -4,7 +4,7 @@
 # Requer: penguins-eggs, xorriso, mksquashfs, live-boot.
 set -euo pipefail
 
-VERSION="18.1"
+VERSION="18.1-r2"
 BASE="/home/eggs"
 FINAL="$BASE/Anymous-${VERSION}-amd64.iso"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -45,7 +45,9 @@ fi
 
 say "atualizando o initramfs"
 update-initramfs -u -k all
-lsinitramfs "/boot/initrd.img-$(uname -r)" | grep -qx "scripts/live" \
+# Sem -q: com pipefail, o grep -q fecha o pipe cedo e o lsinitramfs recebe
+# SIGPIPE, fazendo a verificação falhar mesmo com o scripts/live presente.
+lsinitramfs "/boot/initrd.img-$(uname -r)" | grep -x "scripts/live" >/dev/null \
     || die "o initramfs não contém scripts/live (live-boot ausente)."
 
 say "limpando estado de primeiro boot e restos de builds antigas"

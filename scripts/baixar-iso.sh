@@ -4,13 +4,13 @@
 # Uso: bash baixar-iso.sh [diretório-de-destino]
 set -euo pipefail
 
-VERSION="18.1"
+VERSION="18.1-r2"
 REPO="anymousdark/anymous-os"
-FULL_SHA="727d4124be99912a3320f11fe59c22fd843c2075c22fa038193cbd752aa6f377"
+FULL_SHA="0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34"
 PARTS=(
-    "Anymous-18.1-amd64.iso.part-00"
-    "Anymous-18.1-amd64.iso.part-01"
-    "Anymous-18.1-amd64.iso.part-02"
+    "Anymous-18.1-r2-amd64.iso.part-00"
+    "Anymous-18.1-r2-amd64.iso.part-01"
+    "Anymous-18.1-r2-amd64.iso.part-02"
 )
 ISO="Anymous-${VERSION}-amd64.iso"
 DEST="${1:-$PWD/anymous-${VERSION}}"
