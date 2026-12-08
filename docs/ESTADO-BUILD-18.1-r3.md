@@ -1,10 +1,10 @@
-# Anymous 18.1-r2 "Tahoe" — estado de build
+# Anymous 18.1-r3 "Tahoe" — estado de build
 
 Revisão da 18.1 com a correção do reinício na entrada de fallback da UEFI.
 Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
 
 > **REGRA DE VERSÃO:** toda alteração exige bump de versão. Versão atual:
-> **18.1-r2**. Regras completas em `../REGRAS.md`.
+> **18.1-r3**. Regras completas em `../REGRAS.md`.
 > **Documento da revisão anterior:** `ESTADO-BUILD-18.1.md`.
 
 ---
@@ -13,7 +13,7 @@ Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
 
 | Item | Valor |
 |---|---|
-| Nome | Anymous 18.1-r2 "Tahoe" |
+| Nome | Anymous 18.1-r3 "Tahoe" |
 | Base | Debian 13.8 (trixie) + Cutefish (Wayland) |
 | Kernel | 6.12.118+deb13-amd64 |
 | Volume da ISO | `OA_LIVE` |
@@ -30,12 +30,12 @@ repositório oficial `anymousdark/anymous-os`.
 
 | Item | Valor |
 |---|---|
-| Arquivo local | `/home/eggs/Anymous-18.1-r2-amd64.iso` |
-| Tamanho | `4.551.966.720` bytes (4,24 GiB) |
-| SHA-256 | `0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34` |
-| Partes | `part-00` e `part-01` (1.992.294.400 bytes), `part-02` (567.377.920 bytes) |
+| Arquivo local | `/home/eggs/Anymous-18.1-r3-amd64.iso` |
+| Tamanho | `3.623.878.656` bytes (3,38 GiB) |
+| SHA-256 | `cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60` |
+| Partes | `part-00` (1.992.294.400 bytes) e `part-01` (1.631.584.256 bytes) |
 
-Hashes das partes em `../SHA256SUMS.parts`; hash da ISO em `../SHA256SUMS`.
+Hashes das partes em `../SHA256SUMS.parts`; hash da ISO em `../SHA256SUMS.iso`.
 
 ---
 
@@ -110,7 +110,7 @@ sudo ./scripts/build-iso-eggs.sh
 
 O script atualiza o initramfs, remove `/etc/anymous-firstboot-done`, roda
 `eggs remaster --anonymous --path /home/eggs`, renomeia a imagem para
-`Anymous-18.1-r2-amd64.iso` e grava `SHA256SUMS`.
+`Anymous-18.1-r3-amd64.iso` e grava `SHA256SUMS`.
 
 ---
 

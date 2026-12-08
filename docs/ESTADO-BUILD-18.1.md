@@ -1,6 +1,6 @@
 # Anymous 18.1 "Tahoe" — estado de build
 
-> **Revisão atual:** 18.1-r2 — ver `ESTADO-BUILD-18.1-r2.md` para a correção
+> **Revisão atual:** 18.1-r3 — ver `ESTADO-BUILD-18.1-r3.md` para a correção
 > do reset de fallback e a ISO publicada.
 
 Distro leve, privada e segura, baseada em **Debian 13.8 trixie + Cutefish**.
@@ -60,7 +60,7 @@ update-initramfs -u -k all
 
 Verificação obrigatória antes de gerar a ISO (sem `grep -q`: com `pipefail` o
 fecho do pipe faz o `lsinitramfs` receber SIGPIPE e a verificação falha com
-falso negativo — corrigido na 18.1-r2):
+falso negativo — corrigido na 18.1-r2 e mantido na 18.1-r3):
 
 ```bash
 lsinitramfs /boot/initrd.img-$(uname -r) | grep -x scripts/live >/dev/null

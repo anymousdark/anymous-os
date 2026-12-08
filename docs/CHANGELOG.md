@@ -1,6 +1,6 @@
 # Changelog — Anymous
 
-## 18.1-r2 "Tahoe" — 08/12/2026
+## 18.1-r3 "Tahoe" — 08/12/2026
 
 - Corrigido o reinício na entrada de fallback: a ESP instalada não tinha
   `EFI/BOOT/grub.cfg`. Se o firmware usasse `\EFI\BOOT\BOOTX64.EFI`, o GRUB
@@ -11,6 +11,10 @@
 - O template do instalador (`install.bash.tmpl`) cria o stub em `EFI/anymous`
   quando o `grub-install` não o escreve e copia-o para `EFI/BOOT`, antes do
   `update-grub`.
+- Imagens do Waydroid removidas da ISO (`/var/lib/waydroid/images`, ~2,3 GB
+  descomprimidos) através de `custom.exclude.list`. O pacote e as ferramentas
+  continuam instalados; `sudo waydroid init` baixa as imagens na primeira
+  utilização. O sistema instalado em disco mantém as suas imagens.
 - Corrigida a verificação de `scripts/live` no initramfs: `grep -q` fechava o
   pipe e, com `pipefail`, o `lsinitramfs` recebia SIGPIPE; a build abortava
   com falso negativo mesmo com o `live-boot` presente.
@@ -18,9 +22,9 @@
   repositório oficial `anymousdark/anymous-os`.
 - Sistema instalado validado: `EFI/anymous/grub.cfg` e `EFI/BOOT/grub.cfg`
   presentes, `grub-script-check` sem erros, NVRAM `0000,0001`, boot estável.
-- ISO 18.1-r2 gerada com `penguins-eggs`: 4.551.966.720 bytes, SHA-256
-  `0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34`,
-  publicada em 3 partes na release `v18.1-r2`.
+- ISO 18.1-r3 gerada com `penguins-eggs`: 3.623.878.656 bytes (3,38 GiB),
+  SHA-256 `cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60`, publicada em 2 partes na release
+  `v18.1-r3`.
 - Validada em QEMU/KVM com `-no-reboot`: chegou ao sistema live sem panic e
   sem reinício; `EFI/BOOT/grub.cfg` e `scripts/live` presentes na ISO.
 

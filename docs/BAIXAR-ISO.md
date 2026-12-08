@@ -1,61 +1,57 @@
-# Baixar a ISO 18.1-r2
+# Baixar a ISO 18.1-r3
 
-A ISO completa tem **4,24 GiB** (4.551.966.720 bytes). O GitHub limita cada
-arquivo de release a 2 GiB, por isso a ISO é publicada em **três partes** que
+A ISO completa tem **3,38 GiB** (3.623.878.656 bytes). O GitHub limita cada
+arquivo de release a 2 GiB, por isso a ISO é publicada em **duas partes** que
 devem ser baixadas e unidas. O arquivo final precisa bater com o SHA256
 abaixo; se não bater, não grave e baixe novamente.
 
-**Release oficial:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r2>
+**Release oficial:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r3>
 
 ## Arquivos publicados
 
 | Arquivo | Tamanho | SHA256 |
 |---|---:|---|
-| `Anymous-18.1-r2-amd64.iso.part-00` | 1.992.294.400 bytes | `830f45dc6b7f3f3b83ac0c1f2e2b37d35154275f5fb5cfd8d0013854c54ea570` |
-| `Anymous-18.1-r2-amd64.iso.part-01` | 1.992.294.400 bytes | `0193ef3fb5f72103b7f99a02a287b9f821dff1e5dbf372e27f890c0684ac6f32` |
-| `Anymous-18.1-r2-amd64.iso.part-02` | 567.377.920 bytes | `4f6d781f3f784eb17dd4d142e3deded97fe7d3115dd792cce4842b0bf128f288` |
-| **ISO completa (após juntar)** | **4.551.966.720 bytes** | **`0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34`** |
+| `Anymous-18.1-r3-amd64.iso.part-00` | 1.992.294.400 bytes | `a43d3f7854778565e8b7d56f974f066f4a043efded4f1be289d1f37d90cd0fe9` |
+| `Anymous-18.1-r3-amd64.iso.part-01` | 1.631.584.256 bytes | `710a701439c51a2c7be3e35e45d7a8c17d5daae6512fc94ca06cf6f8294b3179` |
+| **ISO completa (após juntar)** | **3.623.878.656 bytes** | **`cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60`** |
 
 Os hashes das partes também estão em `SHA256SUMS.parts`; o hash da ISO
-completa está em `SHA256SUMS`.
+completa está em `SHA256SUMS.iso`.
 
 ## Opção 1 — baixar pelo navegador
 
 1. Abra a página da release:
-   <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r2>
-2. Em **Assets**, baixe `Anymous-18.1-r2-amd64.iso.part-00`,
-   `Anymous-18.1-r2-amd64.iso.part-01`, `Anymous-18.1-r2-amd64.iso.part-02` e
-   `SHA256SUMS.parts`.
+   <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r3>
+2. Em **Assets**, baixe `Anymous-18.1-r3-amd64.iso.part-00`,
+   `Anymous-18.1-r3-amd64.iso.part-01` e `SHA256SUMS.parts`.
 3. Junte as partes e confira o hash (comandos abaixo).
 
 ## Opção 2 — terminal Linux/macOS
 
 ```bash
-mkdir -p ~/Downloads/anymous-18.1-r2
-cd ~/Downloads/anymous-18.1-r2
+mkdir -p ~/Downloads/anymous-18.1-r3
+cd ~/Downloads/anymous-18.1-r3
 
-BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r2
-curl -fL --retry 3 -O "$BASE/Anymous-18.1-r2-amd64.iso.part-00"
-curl -fL --retry 3 -O "$BASE/Anymous-18.1-r2-amd64.iso.part-01"
-curl -fL --retry 3 -O "$BASE/Anymous-18.1-r2-amd64.iso.part-02"
+BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r3
+curl -fL --retry 3 -O "$BASE/Anymous-18.1-r3-amd64.iso.part-00"
+curl -fL --retry 3 -O "$BASE/Anymous-18.1-r3-amd64.iso.part-01"
 curl -fL --retry 3 -O "$BASE/SHA256SUMS.parts"
 
 # Confere cada parte
 sha256sum -c SHA256SUMS.parts
 
-# Junta as três partes (a ordem importa)
-cat Anymous-18.1-r2-amd64.iso.part-00 \
-    Anymous-18.1-r2-amd64.iso.part-01 \
-    Anymous-18.1-r2-amd64.iso.part-02 > Anymous-18.1-r2-amd64.iso
+# Junta as duas partes (a ordem importa)
+cat Anymous-18.1-r3-amd64.iso.part-00 \
+    Anymous-18.1-r3-amd64.iso.part-01 > Anymous-18.1-r3-amd64.iso
 
 # Confere a ISO completa
-sha256sum Anymous-18.1-r2-amd64.iso
+sha256sum Anymous-18.1-r3-amd64.iso
 ```
 
 O resultado do último comando deve ser exatamente:
 
 ```text
-0939506672afd59c46b60b4f4bb2f2591d9fa1d9a859b2eb514d6831444bcc34  Anymous-18.1-r2-amd64.iso
+cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60  Anymous-18.1-r3-amd64.iso
 ```
 
 No macOS, troque `sha256sum` por `shasum -a 256`. O comando
@@ -67,27 +63,27 @@ O repositório inclui `scripts/baixar-iso.sh`, que baixa, verifica as partes,
 junta e confere o SHA256 final:
 
 ```bash
-curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r2/baixar-iso.sh
+curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r3/baixar-iso.sh
 bash baixar-iso.sh
 ```
 
-O destino padrão é `./anymous-18.1-r2`; passe outro diretório como primeiro
+O destino padrão é `./anymous-18.1-r3`; passe outro diretório como primeiro
 argumento se quiser.
 
 ## Opção 3 — GitHub CLI
 
 ```bash
-mkdir -p ~/Downloads/anymous-18.1-r2
-cd ~/Downloads/anymous-18.1-r2
+mkdir -p ~/Downloads/anymous-18.1-r3
+cd ~/Downloads/anymous-18.1-r3
 
-gh release download v18.1-r2 \
+gh release download v18.1-r3 \
   --repo anymousdark/anymous-os \
-  -p 'Anymous-18.1-r2-amd64.iso.part-*' \
+  -p 'Anymous-18.1-r3-amd64.iso.part-*' \
   -p 'SHA256SUMS.parts'
 
 sha256sum -c SHA256SUMS.parts
-cat Anymous-18.1-r2-amd64.iso.part-* > Anymous-18.1-r2-amd64.iso
-sha256sum Anymous-18.1-r2-amd64.iso
+cat Anymous-18.1-r3-amd64.iso.part-* > Anymous-18.1-r3-amd64.iso
+sha256sum Anymous-18.1-r3-amd64.iso
 ```
 
 ## Windows
@@ -95,23 +91,21 @@ sha256sum Anymous-18.1-r2-amd64.iso
 No **PowerShell**:
 
 ```powershell
-mkdir $HOME\Downloads\anymous-18.1-r2
-cd $HOME\Downloads\anymous-18.1-r2
+mkdir $HOME\Downloads\anymous-18.1-r3
+cd $HOME\Downloads\anymous-18.1-r3
 
-$base = "https://github.com/anymousdark/anymous-os/releases/download/v18.1-r2"
-Invoke-WebRequest "$base/Anymous-18.1-r2-amd64.iso.part-00" -OutFile "Anymous-18.1-r2-amd64.iso.part-00"
-Invoke-WebRequest "$base/Anymous-18.1-r2-amd64.iso.part-01" -OutFile "Anymous-18.1-r2-amd64.iso.part-01"
-Invoke-WebRequest "$base/Anymous-18.1-r2-amd64.iso.part-02" -OutFile "Anymous-18.1-r2-amd64.iso.part-02"
+$base = "https://github.com/anymousdark/anymous-os/releases/download/v18.1-r3"
+Invoke-WebRequest "$base/Anymous-18.1-r3-amd64.iso.part-00" -OutFile "Anymous-18.1-r3-amd64.iso.part-00"
+Invoke-WebRequest "$base/Anymous-18.1-r3-amd64.iso.part-01" -OutFile "Anymous-18.1-r3-amd64.iso.part-01"
 
-Get-FileHash "Anymous-18.1-r2-amd64.iso.part-00" -Algorithm SHA256
-Get-FileHash "Anymous-18.1-r2-amd64.iso.part-01" -Algorithm SHA256
-Get-FileHash "Anymous-18.1-r2-amd64.iso.part-02" -Algorithm SHA256
+Get-FileHash "Anymous-18.1-r3-amd64.iso.part-00" -Algorithm SHA256
+Get-FileHash "Anymous-18.1-r3-amd64.iso.part-01" -Algorithm SHA256
 
-cmd /c copy /b "Anymous-18.1-r2-amd64.iso.part-00"+"Anymous-18.1-r2-amd64.iso.part-01"+"Anymous-18.1-r2-amd64.iso.part-02" "Anymous-18.1-r2-amd64.iso"
-Get-FileHash "Anymous-18.1-r2-amd64.iso" -Algorithm SHA256
+cmd /c copy /b "Anymous-18.1-r3-amd64.iso.part-00"+"Anymous-18.1-r3-amd64.iso.part-01" "Anymous-18.1-r3-amd64.iso"
+Get-FileHash "Anymous-18.1-r3-amd64.iso" -Algorithm SHA256
 ```
 
-Compare os quatro hashes com a tabela acima. O `copy /b` é obrigatório para
+Compare os três hashes com a tabela acima. O `copy /b` é obrigatório para
 copiar os bytes sem alterar o conteúdo.
 
 ## Gravar no Ventoy
@@ -123,7 +117,7 @@ copiar os bytes sem alterar o conteúdo.
 4. Confira novamente o SHA256 do arquivo copiado:
 
    ```bash
-   sha256sum /run/media/$USER/VENTOY/Anymous-18.1-r2-amd64.iso
+   sha256sum /run/media/$USER/VENTOY/Anymous-18.1-r3-amd64.iso
    ```
 
 5. Boot pelo menu do Ventoy e escolha `Anymous 18.1`.
@@ -135,12 +129,12 @@ dele.
 
 - **Hash de uma parte diferente:** baixe novamente aquela parte; não tente
   “consertar” o arquivo.
-- **Hash da ISO diferente:** confirme que baixou as três partes e que a ordem
-  da concatenação é `part-00`, `part-01` e `part-02`.
+- **Hash da ISO diferente:** confirme que baixou as duas partes e que a ordem
+  da concatenação é `part-00` e `part-01`.
 - **Pendrive não aparece no Ventoy:** confira se a ISO foi copiada como
   arquivo e se o pendrive está com a estrutura Ventoy intacta.
 - **Boot não chega ao desktop:** teste em outro pendrive/porta USB antes de
   regravar; o volume `OA_LIVE` e o menu do Ventoy devem estar corretos.
   A versão 18.1 corrige o loop de reinício causado pela falta do `live-boot`,
-  e a 18.1-r2 corrige o reset de fallback causado pela falta de
+  e a 18.1-r3 corrige o reset de fallback causado pela falta de
   `EFI/BOOT/grub.cfg`.

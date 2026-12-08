@@ -23,8 +23,9 @@
   remover o Chromium, manter o Helium, corrigir o EFI/GRUB e reconstruir a ISO
   com `live-boot`, a versão passou a ser **18.1**.
 - Após corrigir o boot de fallback (stub `EFI/BOOT/grub.cfg` ausente), o falso
-  negativo do `lsinitramfs` na build e reconstruir a ISO, a versão passou a ser
-  **18.1-r2** (release `v18.1-r2`).
+  negativo do `lsinitramfs` na build, remover as imagens do Waydroid da ISO
+  (o pacote continua instalado; `waydroid init` baixa-as) e reconstruir a ISO,
+  a versão passou a ser **18.1-r3** (release `v18.1-r3`).
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**
 - Quando uma nova rodada de mudanças começar, bump novamente (ex.: 12.8 → 12.9 / 13.1).
 

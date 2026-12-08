@@ -27,3 +27,8 @@ var/lib/snapd/
 var/snap/
 snap/
 home/aycher/
+
+# ==========================================
+# WAYDROID (imagens grandes; baixar com waydroid init)
+# ==========================================
+var/lib/waydroid/images/
