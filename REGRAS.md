@@ -26,6 +26,10 @@
   negativo do `lsinitramfs` na build, remover as imagens do Waydroid da ISO
   (o pacote continua instalado; `waydroid init` baixa-as) e reconstruir a ISO,
   a versão passou a ser **18.1-r3** (release `v18.1-r3`).
+- Após corrigir o loop “Reset System” da HP (stubs do GRUB com fallback
+  `hd0,gpt1`), aumentar o menu para 10 segundos e carregar o módulo `loop` no
+  boot para o Waydroid montar as imagens, a versão passou a ser **18.1-r4**
+  (release `v18.1-r4`).
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**
 - Quando uma nova rodada de mudanças começar, bump novamente (ex.: 12.8 → 12.9 / 13.1).
 

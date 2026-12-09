@@ -4,7 +4,8 @@
 #   info -f grub -n 'Simple configuration'
 
 GRUB_DEFAULT=0
-GRUB_TIMEOUT=5
+GRUB_TIMEOUT=10
+GRUB_TIMEOUT_STYLE=menu
 GRUB_DISTRIBUTOR=`( . /etc/os-release && echo ${NAME} )`
 GRUB_CMDLINE_LINUX_DEFAULT="quiet apparmor=1 security=apparmor"
 GRUB_CMDLINE_LINUX=""

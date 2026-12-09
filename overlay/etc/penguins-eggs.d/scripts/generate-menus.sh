@@ -123,7 +123,7 @@ fi
 
 # 1. Generazione GRUB.cfg principale
 cat <<EOF > "$ISODIR/boot/grub/grub.cfg"
-set timeout=5
+set timeout=10
 set default=$GRUB_DEFAULT_INDEX
 
 insmod efi_gop
@@ -172,7 +172,7 @@ fi
 
 cat <<EOF > "$ISODIR/isolinux/isolinux.cfg"
 UI vesamenu.c32
-TIMEOUT 50
+TIMEOUT 100
 DEFAULT live
 
 $ISOLINUX_HEADER

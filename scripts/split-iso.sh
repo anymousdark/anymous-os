@@ -3,7 +3,7 @@
 # Releases) e grava os hashes na raiz do repositório.
 set -euo pipefail
 
-VERSION="18.1-r3"
+VERSION="18.1-r4"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ISO="${1:-/home/eggs/Anymous-${VERSION}-amd64.iso}"
 OUT="${2:-$REPO_DIR/release-${VERSION}}"

@@ -5,18 +5,18 @@
 Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Ventoy) ou ser instalada em disco. O foco é ter um desktop simples e rápido, com privacidade por padrão e um conjunto de ferramentas ofensivas/forenses já disponível, sem transformar o sistema em um labirinto de configs.
 
 **Repositório oficial:** <https://github.com/anymousdark/anymous-os>  
-**Release 18.1-r3:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r3>
+**Release 18.1-r4:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4>
 
-[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-18.1--r2-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r3)
+[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-18.1--r4-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4)
 
-> **Versão atual:** 18.1-r3 "Tahoe"
+> **Versão atual:** 18.1-r4 "Tahoe"
 > **Base:** Debian 13.8 trixie + Cutefish (Wayland)
 > **Volume da ISO:** `OA_LIVE`
 > **Boot:** BIOS legado + UEFI
 
 ---
 
-## Destaques da 18.1-r3
+## Destaques da 18.1-r4
 
 - **Botões de janela à direita** (`:minimize,maximize,close`) no Qt, no GTK 3/4 e nos aplicativos do Cutefish.
 - **Correção dos apps Cutefish** por `LD_PRELOAD`: uma biblioteca pequena substitui apenas `WindowHeader::layout()`, sem recompilar o toolkit nem o Skia.
@@ -24,8 +24,18 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 - **Dock sempre visível**, com os botões de janela à direita.
 - **Chromium removido** da imagem; **Helium 0.22.7.1** é o navegador padrão.
 - **Waydroid sob demanda**: Android em container, com o serviço desabilitado no boot.
+- **Waydroid após reiniciar**: o módulo `loop` é carregado no boot por
+  `/etc/modules-load.d/waydroid.conf`; sem isso o container falhava em
+  “failed to setup loop device” ao montar `system.img`.
+- **MB WhatsApp 3.4.3** (`com.whatsamb`) instalado no sistema, via `libndk`,
+  para uso como dispositivo complementar.
 - **ISO reconstruída com `live-boot`**: a build anterior reiniciava no boot porque o initramfs não encontrava o sistema live.
-- **Boot de fallback corrigido**: o `anymous-cleanup` agora cria `EFI/anymous/grub.cfg` e `EFI/BOOT/grub.cfg` com o UUID real; sem o segundo, o firmware caía no fallback e o HP mostrava "Reset System".
+- **Boot de fallback corrigido**: o `anymous-cleanup` agora cria
+  `EFI/anymous/grub.cfg` e `EFI/BOOT/grub.cfg` com o UUID real e o fallback
+  `hd0,gpt1`; sem isso, quando a busca por UUID falhava, a HP mostrava
+  “Reset System” / modo recovery.
+- **Menu do GRUB com 10 segundos** (`GRUB_TIMEOUT=10`,
+  `GRUB_TIMEOUT_STYLE=menu`) para permitir escolher outra entrada.
 - **ISO mais leve**: as imagens do Waydroid (~2,3 GB) ficam fora da ISO; o Waydroid continua instalado e `sudo waydroid init` baixa-as quando necessário.
 - **EFI/GRUB corrigidos**: apenas `Boot0000 Anymous` e `Boot0001 Anymous (fallback)`, ambos na ESP, ordem `0000,0001`.
 - **Primeiro boot ajustado**: o `anymous-firstboot.service` roda somente no sistema instalado, reaplica o layout e remove restos do live.
@@ -63,17 +73,17 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 
 ## Baixar ISO
 
-A ISO 18.1-r3 tem **3,38 GiB** (3.623.878.656 bytes). O GitHub limita cada
+A ISO 18.1-r4 tem **3,63 GiB** (3.897.638.912 bytes). O GitHub limita cada
 arquivo de release a 2 GiB, por isso a ISO é publicada em **2 partes** que
 devem ser baixadas e unidas:
 
-**<https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r3>**
+**<https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4>**
 
 | Arquivo | Tamanho | SHA256 |
 |---|---:|---|
-| `Anymous-18.1-r3-amd64.iso.part-00` | 1.992.294.400 bytes | `a43d3f7854778565e8b7d56f974f066f4a043efded4f1be289d1f37d90cd0fe9` |
-| `Anymous-18.1-r3-amd64.iso.part-01` | 1.631.584.256 bytes | `710a701439c51a2c7be3e35e45d7a8c17d5daae6512fc94ca06cf6f8294b3179` |
-| **ISO completa (após juntar)** | **3.623.878.656 bytes** | **`cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60`** |
+| `Anymous-18.1-r4-amd64.iso.part-00` | 1.992.294.400 bytes | `712273074e4939024c467764685ee4c67a4775c97ec4e82351a08fcc2af7b0ad` |
+| `Anymous-18.1-r4-amd64.iso.part-01` | 1.905.344.512 bytes | `8ae30baffe031e6fd769def71df736b0e5fb3fb107255371a3494a6e5dd8adab` |
+| **ISO completa (após juntar)** | **3.897.638.912 bytes** | **`fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7`** |
 
 O guia completo, com comandos para Linux, macOS e Windows, está em
 [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
@@ -81,18 +91,18 @@ O guia completo, com comandos para Linux, macOS e Windows, está em
 ### Baixar pelo terminal
 
 ```bash
-BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r3
-mkdir -p ~/Downloads/anymous-18.1-r3 && cd ~/Downloads/anymous-18.1-r3
-curl -fL -O "$BASE/Anymous-18.1-r3-amd64.iso.part-00"
-curl -fL -O "$BASE/Anymous-18.1-r3-amd64.iso.part-01"
+BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4
+mkdir -p ~/Downloads/anymous-18.1-r4 && cd ~/Downloads/anymous-18.1-r4
+curl -fL -O "$BASE/Anymous-18.1-r4-amd64.iso.part-00"
+curl -fL -O "$BASE/Anymous-18.1-r4-amd64.iso.part-01"
 curl -fL -O "$BASE/SHA256SUMS.parts"
 sha256sum -c SHA256SUMS.parts
-cat Anymous-18.1-r3-amd64.iso.part-* > Anymous-18.1-r3-amd64.iso
-sha256sum Anymous-18.1-r3-amd64.iso
+cat Anymous-18.1-r4-amd64.iso.part-* > Anymous-18.1-r4-amd64.iso
+sha256sum Anymous-18.1-r4-amd64.iso
 ```
 
 O hash final tem de ser
-`cd2190f64b0c119ce9a3ce456bcd9e25635e32efb45c3053791c9f2862162f60`.
+`fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7`.
 No Windows, use `copy /b`; no macOS, use `shasum -a 256`.
 
 ### Script pronto
@@ -101,11 +111,11 @@ O repositório inclui `scripts/baixar-iso.sh`, que baixa, verifica as partes,
 junta e confere o SHA256 final:
 
 ```bash
-curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r3/baixar-iso.sh
+curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/baixar-iso.sh
 bash baixar-iso.sh
 ```
 
-O destino padrão é `./anymous-18.1-r3`; passe outro diretório como primeiro
+O destino padrão é `./anymous-18.1-r4`; passe outro diretório como primeiro
 argumento se quiser.
 
 ### Gravar no Ventoy
@@ -143,7 +153,7 @@ O script:
 1. garante o `live-boot` e regenera o initramfs;
 2. remove `/etc/anymous-firstboot-done` e restos de builds antigas;
 3. roda `eggs remaster --anonymous --path /home/eggs`;
-4. renomeia a imagem para `Anymous-18.1-r3-amd64.iso`;
+4. renomeia a imagem para `Anymous-18.1-r4-amd64.iso`;
 5. calcula o SHA256 e grava `SHA256SUMS`.
 
 Para copiar para o Ventoy no fim:
@@ -201,6 +211,7 @@ sudo ./scripts/patch-compositor.sh /caminho/para/cutefish-compositor
 │   ├── CHANGELOG.md
 │   ├── ESTADO-BUILD-18.1.md
 │   ├── ESTADO-BUILD-18.1-r3.md
+│   ├── ESTADO-BUILD-18.1-r4.md
 │   └── ESTADO-BUILD.md          # histórico da 12.8
 ├── overlay/                     # camada aplicada sobre o sistema
 │   ├── etc/
@@ -232,7 +243,7 @@ O Waydroid é instalado a partir do repositório oficial (`repo.waydro.id`, trix
 - dados do usuário em `~/.local/share/waydroid`;
 - `lxc` e `iptables` como dependências.
 
-> **Imagens fora da ISO (18.1-r3):** para reduzir o tamanho, as imagens em
+> **Imagens fora da ISO (18.1-r4):** para reduzir o tamanho, as imagens em
 > `/var/lib/waydroid/images` (~2,3 GB) não são incluídas na ISO. O pacote
 > continua instalado; na primeira utilização execute `sudo waydroid init`
 > (requer internet). O sistema instalado em disco mantém as imagens que já tem.
@@ -245,12 +256,35 @@ anymous-waydroid
 
 ou use o atalho **Waydroid (Anymous)** no menu/launchpad. O script inicia o container e a sessão somente quando chamado.
 
+O módulo `loop` é carregado no boot por `/etc/modules-load.d/waydroid.conf`.
+Sem ele, o container falha com `failed to setup loop device` ao montar
+`system.img` depois de reiniciar.
+
+### MB WhatsApp (dispositivo complementar)
+
+No sistema instalado, o **MB WhatsApp 3.4.3** (`com.whatsamb`, base
+2.26.42.74) está instalado e usa o `libndk` (ARM no Android x86_64). Para
+associar como segundo dispositivo:
+
+```bash
+anymous-waydroid
+waydroid shell -- am start -W -n com.whatsamb/com.whatsapp.Main
+```
+
+Escolha **Associar como dispositivo complementar** no MB e leia o QR com o
+telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
+
+> O APK do MB não é incluído na ISO porque as imagens do Waydroid ficam fora
+> dela. Ele permanece instalado no sistema em disco; numa instalação nova,
+> instale o APK manualmente depois de `sudo waydroid init`.
+
 ---
 
 ## Estado, regras e histórico
 
 - [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
-- [`docs/ESTADO-BUILD-18.1-r3.md`](docs/ESTADO-BUILD-18.1-r3.md): estado detalhado da revisão 18.1-r3 (reset de fallback, build e testes).
+- [`docs/ESTADO-BUILD-18.1-r4.md`](docs/ESTADO-BUILD-18.1-r4.md): estado detalhado da revisão 18.1-r4 (loop “Reset System”, menu de 10 s, `loop` do Waydroid, build e testes).
+- [`docs/ESTADO-BUILD-18.1-r3.md`](docs/ESTADO-BUILD-18.1-r3.md): estado da revisão 18.1-r3 (stub `EFI/BOOT`, imagens do Waydroid fora da ISO).
 - [`docs/ESTADO-BUILD-18.1.md`](docs/ESTADO-BUILD-18.1.md): estado detalhado da build 18.1, correções e testes.
 - [`docs/ESTADO-BUILD.md`](docs/ESTADO-BUILD.md): estado histórico da 12.8.
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md): resumo por versão.

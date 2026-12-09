@@ -1,5 +1,28 @@
 # Changelog — Anymous
 
+## 18.1-r4 "Tahoe" — 09/12/2026
+
+- Corrigido o loop “Reset System” da HP: os stubs do GRUB passam a usar
+  `search.fs_uuid <uuid> root hd0,gpt1`, mantendo um dispositivo de recurso
+  quando a busca por UUID falha.
+- `anymous-cleanup` atualizado para não reescrever os stubs sem esse fallback.
+- GRUB/EFI reinstalado (`shimx64.efi` + `grubx64.efi` assinados) e os dois
+  caminhos (`EFI/anymous` e `EFI/BOOT`) uniformizados.
+- Menu do GRUB com espera de 10 segundos (`GRUB_TIMEOUT=10`,
+  `GRUB_TIMEOUT_STYLE=menu`).
+- Waydroid: módulo `loop` carregado no boot através de
+  `/etc/modules-load.d/waydroid.conf`; sem isso o container falhava ao montar
+  `system.img` com “failed to setup loop device”.
+- ISO reconstruída com `libndk`, correção nftables do Waydroid e os ajustes
+  acima.
+- ISO 18.1-r4 gerada com `penguins-eggs`: 3.897.638.912 bytes (3,63 GiB),
+  SHA-256 `fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7`,
+  publicada em 2 partes na release `v18.1-r4`.
+- ISO montada e verificada: menu GRUB e `isolinux` com 10 segundos,
+  `scripts/live` no initrd, `anymous-cleanup` com `hd0,gpt1`, `loop` no
+  `waydroid.conf`, nftables com `waydroid0`, Chromium ausente e sem
+  `/var/lib/waydroid/images`.
+
 ## 18.1-r3 "Tahoe" — 08/12/2026
 
 - Corrigido o reinício na entrada de fallback: a ESP instalada não tinha

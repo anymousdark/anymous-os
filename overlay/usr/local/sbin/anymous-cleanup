@@ -18,7 +18,7 @@ if command -v findmnt >/dev/null 2>&1 && findmnt -rn /boot/efi >/dev/null 2>&1; 
       [ -d "$dir" ] || return 0
       tmp=$(mktemp "$dir/.grub.cfg.XXXXXX" 2>/dev/null) || return 0
       {
-        printf 'search.fs_uuid %s root\n' "$ROOT_UUID"
+        printf 'search.fs_uuid %s root hd0,gpt1\n' "$ROOT_UUID"
         printf '%s\n' "set prefix=(\$root)'/boot/grub'"
         printf '%s\n' 'configfile $prefix/grub.cfg'
       } > "$tmp" || { rm -f "$tmp"; return 1; }
