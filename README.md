@@ -136,7 +136,8 @@ O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live depen
 - Anymous/Debian 13 com o desktop Cutefish já personalizado.
 - `penguins-eggs`, `xorriso`, `mksquashfs` e `squashfs-tools`.
 - `live-boot`, `live-boot-initramfs-tools`, `live-config` e `live-tools`.
-- Cerca de 12 GB livres em `/home/eggs` e 4 GB de RAM.
+- Cerca de 20 GB livres em `/home/eggs` (o `eggs` reserva 2× o tamanho
+  estimado da ISO) e 4 GB de RAM.
 
 > **Importante:** sem o `live-boot` no initramfs o ISO não encontra o sistema live e o computador reinicia em loop. O script instala e verifica esses pacotes antes de gerar a imagem.
 
