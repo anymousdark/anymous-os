@@ -74,6 +74,31 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 
 ---
 
+## App de transferência (Anymous ISO Downloader)
+
+A app **Anymous ISO Downloader 1.0.2** transfere a ISO Anymous do GitHub em
+paralelo, com retoma, junção das partes e verificação SHA-256. Está incluída
+no sistema live e também pode ser instalada no sistema em disco.
+
+Os artefactos estão na release `v18.1-r4`:
+
+| Ficheiro | Plataforma |
+|---|---|
+| [`anymous-iso-downloader_1.0.2_amd64.deb`](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb) | Debian/Anymous |
+| [`Anymous-ISO-Downloader-1.0.2-Setup.exe`](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-Setup.exe) | instalador Windows x64 |
+| [`Anymous-ISO-Downloader-1.0.2-win64.zip`](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-win64.zip) | Windows x64 portátil |
+
+Os hashes dos artefactos estão em
+[`SHA256SUMS.txt`](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/SHA256SUMS.txt).
+
+No Anymous/Debian:
+
+```bash
+sudo apt install ./anymous-iso-downloader_1.0.2_amd64.deb
+```
+
+---
+
 ## Baixar ISO
 
 A ISO 18.1-r5 tem **4,42 GiB** (4.747.051.008 bytes). O GitHub limita cada
