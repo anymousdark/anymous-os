@@ -1,26 +1,6 @@
 <div align="center">
 
-### Quer a ISO sem usar o script?
-
-Instala a app gráfica **Anymous ISO Downloader 1.0.2** (também incluída no sistema live):
-
-[![Linux .deb](https://img.shields.io/badge/Linux-.deb-f6b25c?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb)
-[![Windows Setup](https://img.shields.io/badge/Windows-Setup.exe-1b1f29?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-Setup.exe)
-[![Windows portátil](https://img.shields.io/badge/Windows-Port%C3%A1til-4a5568?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-win64.zip)
-[![Hashes](https://img.shields.io/badge/Hashes-SHA256SUMS.txt-2ea44f?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/SHA256SUMS.txt)
-
-</div>
-
----
-
-<div align="center">
-
-<img src="overlay/usr/share/backgrounds/anymous/anymous-logo.png" width="150" alt="Anymous">
-
-# Anymous 18.1 "Tahoe"
-
-**Uma distro Linux leve, privada e pronta para testes de segurança.**
-Baseada em **Debian 13 (trixie)** + **Cutefish (Wayland)**.
+<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.1 Tahoe">
 
 [![Release](https://img.shields.io/badge/release-18.1--r5-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
 [![Base](https://img.shields.io/badge/base-Debian%2013.8%20%2B%20Cutefish-1b1f29?style=flat-square)](#)
@@ -30,7 +10,14 @@ Baseada em **Debian 13 (trixie)** + **Cutefish (Wayland)**.
 [![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-4%2C42%20GiB-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
 [![App gráfica](https://img.shields.io/badge/App-gr%C3%A1fica-f6b25c?style=for-the-badge&logo=electron)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb)
 
-**Repositório oficial:** <https://github.com/anymousdark/anymous-os>
+### Quer a ISO sem usar o script?
+
+[![Linux .deb](https://img.shields.io/badge/Linux-.deb-f6b25c?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb)
+[![Windows Setup](https://img.shields.io/badge/Windows-Setup.exe-1b1f29?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-Setup.exe)
+[![Windows portátil](https://img.shields.io/badge/Windows-Port%C3%A1til-4a5568?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-win64.zip)
+[![Hashes](https://img.shields.io/badge/Hashes-SHA256SUMS.txt-2ea44f?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/SHA256SUMS.txt)
+
+<sub>Anymous ISO Downloader 1.0.2 · também incluída no sistema live</sub>
 
 </div>
 
@@ -39,9 +26,20 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive
 privacidade por padrão e um conjunto de ferramentas ofensivas/forenses já
 disponível, sem transformar o sistema num labirinto de configs.
 
+| | |
+|---|---|
+| **Base** | Debian 13.8 (trixie) |
+| **Desktop** | Cutefish (Wayland) |
+| **Kernel** | 6.12 (Debian) |
+| **Boot** | BIOS legado + UEFI (El Torito) |
+| **Volume da ISO** | `OA_LIVE` |
+| **ISO 18.1-r5** | 4,42 GiB · 3 partes |
+
+**Repositório oficial:** <https://github.com/anymousdark/anymous-os>
+
 ---
 
-## Destaques
+## ✨ Destaques
 
 ### Instalador Anymous no live
 
@@ -89,7 +87,7 @@ de 8 s. Também está disponível para Linux e Windows em
 
 ---
 
-## Conteúdo
+## 📦 Conteúdo
 
 - Desktop Cutefish com tema MacTahoe, wallpaper próprio e Plymouth temático.
 - Navegador Helium, KeePassXC, Monero GUI, Tor Browser, Wireshark, entre outros.
@@ -98,7 +96,7 @@ de 8 s. Também está disponível para Linux e Windows em
 - Sem usuários embutidos além do `live` (ISO) e do usuário criado na instalação.
 - `anymous-cleanup` idempotente: não apaga autologin e não duplica entradas EFI.
 
-### Ferramentas incluídas
+### 🛠️ Ferramentas incluídas
 
 | Categoria | Ferramentas |
 |---|---|
@@ -110,12 +108,13 @@ de 8 s. Também está disponível para Linux e Windows em
 | **Android** | adb, fastboot, apktool, Waydroid |
 | **Outros** | zphisher, Metasploit, rdpdump, dsniff, nbtscan, ettercap-text-only, NSA basics (DCP, MADCert, enigma-simulator, XORSATFilter) e FDR SYSTEM 1.6.11 via `.deb` oficial |
 
+> [!WARNING]
 > Use essas ferramentas apenas em sistemas que você possui ou tem autorização
 > explícita para testar.
 
 ---
 
-## Download
+## ⬇️ Download
 
 ### ISO
 
@@ -190,20 +189,25 @@ No Anymous/Debian:
 sudo apt install ./anymous-iso-downloader_1.0.2_amd64.deb
 ```
 
-### Gravar no Ventoy
+---
+
+## 💽 Gravar no Ventoy
 
 1. Monte o pendrive Ventoy.
 2. Copie a ISO **como arquivo** para a raiz do pendrive.
-   **Nunca use `dd`** para “gravar” a ISO no Ventoy.
 3. Confira o SHA256 do arquivo copiado com o valor acima.
 4. Boot pelo menu do Ventoy e escolha `Anymous 18.1`.
+
+> [!CAUTION]
+> **Nunca use `dd`** para “gravar” a ISO no Ventoy: o Ventoy precisa do
+> arquivo intacto, não do conteúdo bruto no início do disco.
 
 O volume interno da ISO é `OA_LIVE` e não deve ser alterado: o boot live
 depende dele.
 
 ---
 
-## Build
+## 🏗️ Build
 
 ### Pré-requisitos
 
@@ -213,9 +217,10 @@ depende dele.
 - Cerca de 20 GB livres em `/home/eggs` (o `eggs` reserva 2× o tamanho
   estimado da ISO) e 4 GB de RAM.
 
-> **Importante:** sem o `live-boot` no initramfs a ISO não encontra o sistema
-> live e o computador reinicia em loop. O script instala e verifica esses
-> pacotes antes de gerar a imagem.
+> [!IMPORTANT]
+> Sem o `live-boot` no initramfs a ISO não encontra o sistema live e o
+> computador reinicia em loop. O script instala e verifica esses pacotes antes
+> de gerar a imagem.
 
 ### Comando atual (penguins-eggs)
 
@@ -283,7 +288,7 @@ sudo ./scripts/patch-compositor.sh /caminho/para/cutefish-compositor
 
 ---
 
-## Waydroid
+## 🤖 Waydroid
 
 O Waydroid é instalado a partir do repositório oficial (`repo.waydro.id`,
 trixie) e usa:
@@ -293,6 +298,7 @@ trixie) e usa:
 - dados do usuário em `~/.local/share/waydroid`;
 - `lxc` e `iptables` como dependências.
 
+> [!NOTE]
 > **Imagens fora da ISO:** para reduzir o tamanho, as imagens em
 > `/var/lib/waydroid/images` (~2,3 GB) não são incluídas. O pacote continua
 > instalado; na primeira utilização execute `sudo waydroid init` (requer
@@ -328,7 +334,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 
 ---
 
-## Estrutura do repositório
+## 📁 Estrutura do repositório
 
 ```text
 .
@@ -338,6 +344,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 ├── SHA256SUMS.iso
 ├── SHA256SUMS.parts
 ├── docs/
+│   ├── assets/banner.svg
 │   ├── BAIXAR-ISO.md
 │   ├── CHANGELOG.md
 │   ├── ESTADO-BUILD-18.1.md
@@ -366,7 +373,7 @@ partes; o Git guarda apenas fontes, scripts, documentação e hashes.
 
 ---
 
-## Documentação
+## 📚 Documentação
 
 - [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
 - [`docs/ESTADO-BUILD-18.1-r5.md`](docs/ESTADO-BUILD-18.1-r5.md): estado da revisão 18.1-r5 (instalador Anymous no live, app 1.0.2, `trust-desktop.sh`).
@@ -378,13 +385,13 @@ partes; o Git guarda apenas fontes, scripts, documentação e hashes.
 
 ---
 
-## Créditos
+## 🙏 Créditos
 
 Anymous é montada sobre o trabalho de projetos incríveis: **Debian**,
 **CutefishOS**, **penguins-eggs**, **Waydroid**, **LineageOS/Waydroid images**
 e toda a comunidade de software livre.
 
-## Aviso
+## ⚠️ Aviso
 
 Anymous é distribuída como está, sem garantia. As ferramentas incluídas são
 para uso legítimo, em ambientes próprios ou autorizados. Você é responsável
