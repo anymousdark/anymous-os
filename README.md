@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.1 Tahoe">
+<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.1 Skoll Night">
 
 [![Release](https://img.shields.io/badge/release-18.1--r5-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
 [![Base](https://img.shields.io/badge/base-Debian%2013.8%20%2B%20Cutefish-1b1f29?style=flat-square)](#)

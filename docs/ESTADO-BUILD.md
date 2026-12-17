@@ -1,4 +1,4 @@
-# Anymous 12.8 "Tahoe" — estado de build (histórico)
+# Anymous 12.8 "Skoll Night" — estado de build (histórico)
 
 > **Documento histórico da 12.8.** O estado atual da 18.1 está em
 > [`ESTADO-BUILD-18.1.md`](ESTADO-BUILD-18.1.md). As regras de publicação
@@ -41,7 +41,7 @@ O compositor 12.3 (que crashava) ficou em
 - SHA256 (HD e pen, idênticos): `1a9ee16d5865103f195c3aaa9275c87f9890d6e18a27fb323ef38bd29d751d94`
 - Boot BIOS: `isolinux/isolinux.bin` + `isolinux/boot.cat`
 - Boot UEFI: `EFI/BOOT/efi.img`
-- `.disk/info`: `Anymous 12.8 "Tahoe" - amd64`
+- `.disk/info`: `Anymous 12.8 "Skoll Night" - amd64`
 - GRUB e isolinux mostram `Anymous 12.8`.
 - Identidade 12.8 aplicada em `os-release` (`/etc` e `/usr/lib`), `lsb-release`,
   `issue`, `issue.net`, `motd`, scripts `anymous-*`, `anymous-firstboot.service`

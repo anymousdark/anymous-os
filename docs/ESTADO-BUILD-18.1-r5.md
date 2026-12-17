@@ -1,4 +1,4 @@
-# Anymous 18.1-r5 "Tahoe" — estado de build
+# Anymous 18.1-r5 "Skoll Night" — estado de build
 
 Revisão da 18.1 que inclui o instalador Anymous na ISO live, a app de
 transferência 1.0.2 e a correção do marcador de confiança do lançador.
@@ -14,7 +14,7 @@ Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
 
 | Item | Valor |
 |---|---|
-| Nome | Anymous 18.1-r5 "Tahoe" |
+| Nome | Anymous 18.1-r5 "Skoll Night" |
 | Base | Debian 13.8 (trixie) + Cutefish (Wayland) |
 | Kernel | 6.12.121+deb13-amd64 |
 | Volume da ISO | `OA_LIVE` |

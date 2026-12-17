@@ -1,6 +1,6 @@
 # Changelog — Anymous
 
-## 18.1-r5 "Tahoe" — 17/12/2026
+## 18.1-r5 "Skoll Night" — 17/12/2026
 
 - Instalador Anymous incluído no sistema live: Cutefish Installer recompilado
   com branding Anymous (textos, ícone, tema GRUB, label da partição) e
@@ -15,7 +15,7 @@
   app 1.0.2, `--bootloader-id=anymous`, `trust-desktop` corrigido,
   `scripts/live` no initrd, sem `EFI/debian` e sem imagens do Waydroid.
 
-## 18.1-r4 "Tahoe" — 09/12/2026
+## 18.1-r4 "Skoll Night" — 09/12/2026
 
 - Corrigido o loop “Reset System” da HP: os stubs do GRUB passam a usar
   `search.fs_uuid <uuid> root hd0,gpt1`, mantendo um dispositivo de recurso
@@ -38,7 +38,7 @@
   `waydroid.conf`, nftables com `waydroid0`, Chromium ausente e sem
   `/var/lib/waydroid/images`.
 
-## 18.1-r3 "Tahoe" — 08/12/2026
+## 18.1-r3 "Skoll Night" — 08/12/2026
 
 - Corrigido o reinício na entrada de fallback: a ESP instalada não tinha
   `EFI/BOOT/grub.cfg`. Se o firmware usasse `\EFI\BOOT\BOOTX64.EFI`, o GRUB
@@ -66,7 +66,7 @@
 - Validada em QEMU/KVM com `-no-reboot`: chegou ao sistema live sem panic e
   sem reinício; `EFI/BOOT/grub.cfg` e `scripts/live` presentes na ISO.
 
-## 18.1 "Tahoe" — 06/12/2026
+## 18.1 "Skoll Night" — 06/12/2026
 
 - Botões de janela à direita no Qt, no GTK 3/4 e nos aplicativos do Cutefish.
 - Correção dos apps Cutefish via `LD_PRELOAD`
@@ -92,7 +92,7 @@
   `727d4124be99912a3320f11fe59c22fd843c2075c22fa038193cbd752aa6f377`,
   publicada em 3 partes na release `v18.1`.
 
-## 12.8 "Tahoe" — 01/12/2026
+## 12.8 "Skoll Night" — 01/12/2026
 
 - Barra superior do Cutefish removida por patch em
   `MenuBarWindow::updateGeometry()` (`0x5a0010`: `0x41` → `0xC3`); painel não
@@ -112,7 +112,7 @@
   NVRAM mantida em `Boot0000 Ubuntu` + `Boot0001 Anymous`, ordem `0001,0000`.
 - ISO reconstruída com `mksquashfs -processors 1`.
 
-## 12.7 "Tahoe"
+## 12.7 "Skoll Night"
 
 - Barra superior em auto-hide com faixa de 16 px e `exclusive zone` 32 → 0
   (`0x5a0163`), para as janelas chegarem ao topo.
@@ -120,24 +120,24 @@
   `gtk-decoration-layout`, com botões à direita.
 - `anymous-cleanup` remove entradas EFI extras sem apagar Ubuntu/Anymous.
 
-## 12.6 "Tahoe"
+## 12.6 "Skoll Night"
 
 - Criação das pastas XDG ausentes (`Documents`, `Downloads`, `Music`, etc.).
 - Preferências de cantos (`toggle-show-desktop`) e dock (`Direction=1`,
   `Visibility=2`, `IconSize=37`) propagadas para skel/live/instalado.
 - Remoção do `LD_PRELOAD` legado `libwindowheader-right.so`.
 
-## 12.5 "Tahoe"
+## 12.5 "Skoll Night"
 
 - `anymous-cleanup` deixa de apagar o autologin e passa a ser idempotente na
   NVRAM; parser de boot entries corrigido (`substr($1,5,4)`).
 
-## 12.4 "Tahoe"
+## 12.4 "Skoll Night"
 
 - Correção do segfault em `DockLayoutManager::computeAutoHideState()`
   (`0x32687a`): check restaurado em `0x3265d2`, salto `0x326648` neutralizado.
 
-## 12.3 "Tahoe"
+## 12.3 "Skoll Night"
 
 - Restauração das libs `libmalcontent-0.so.0` e `libmalcontent-ui-1.so.1`, que
   derrubavam a sessão para a tty2 após o autologin.

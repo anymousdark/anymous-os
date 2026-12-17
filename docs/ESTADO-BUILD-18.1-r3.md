@@ -1,4 +1,4 @@
-# Anymous 18.1-r3 "Tahoe" — estado de build
+# Anymous 18.1-r3 "Skoll Night" — estado de build
 
 Revisão da 18.1 com a correção do reinício na entrada de fallback da UEFI.
 Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
@@ -13,7 +13,7 @@ Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
 
 | Item | Valor |
 |---|---|
-| Nome | Anymous 18.1-r3 "Tahoe" |
+| Nome | Anymous 18.1-r3 "Skoll Night" |
 | Base | Debian 13.8 (trixie) + Cutefish (Wayland) |
 | Kernel | 6.12.118+deb13-amd64 |
 | Volume da ISO | `OA_LIVE` |

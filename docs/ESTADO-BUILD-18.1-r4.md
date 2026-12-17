@@ -1,4 +1,4 @@
-# Anymous 18.1-r4 "Tahoe" — estado de build
+# Anymous 18.1-r4 "Skoll Night" — estado de build
 
 Revisão da 18.1 com a correção definitiva do loop “Reset System” da HP, menu do
 GRUB mais longo e o módulo `loop` carregado no boot para o Waydroid.
@@ -14,7 +14,7 @@ Base **Debian 13.8 trixie + Cutefish**, ISO híbrida BIOS/UEFI para Ventoy.
 
 | Item | Valor |
 |---|---|
-| Nome | Anymous 18.1-r4 "Tahoe" |
+| Nome | Anymous 18.1-r4 "Skoll Night" |
 | Base | Debian 13.8 (trixie) + Cutefish (Wayland) |
 | Kernel | 6.12.118+deb13-amd64 |
 | Volume da ISO | `OA_LIVE` |

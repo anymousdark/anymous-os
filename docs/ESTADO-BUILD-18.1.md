@@ -1,4 +1,4 @@
-# Anymous 18.1 "Tahoe" — estado de build
+# Anymous 18.1 "Skoll Night" — estado de build
 
 > **Revisão atual:** 18.1-r4 — ver `ESTADO-BUILD-18.1-r4.md` para as correções
 > de boot, o módulo `loop` e a ISO publicada.
@@ -16,7 +16,7 @@ ISO híbrida BIOS/UEFI, pensada para Ventoy.
 
 | Item | Valor |
 |---|---|
-| Nome | Anymous 18.1 "Tahoe" |
+| Nome | Anymous 18.1 "Skoll Night" |
 | Base | Debian 13.8 (trixie) + Cutefish (Wayland) |
 | Kernel | 6.12.118+deb13-amd64 |
 | Volume da ISO | `OA_LIVE` |
