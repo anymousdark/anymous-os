@@ -1,5 +1,6 @@
 # Artefatos de build (nunca versionar)
 *.iso
+!SHA256SUMS.iso
 *.iso.part*
 *.squashfs
 *.img

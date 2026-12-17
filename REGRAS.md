@@ -30,6 +30,9 @@
   `hd0,gpt1`), aumentar o menu para 10 segundos e carregar o módulo `loop` no
   boot para o Waydroid montar as imagens, a versão passou a ser **18.1-r4**
   (release `v18.1-r4`).
+- Após incluir o instalador Anymous (base Cutefish Installer com branding e
+  `--bootloader-id=anymous`), a app de transferência 1.0.2 e a correção do
+  `trust-desktop.sh` no sistema live, a versão passou a ser **18.1-r5**.
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**
 - Quando uma nova rodada de mudanças começar, bump novamente (ex.: 12.8 → 12.9 / 13.1).
 

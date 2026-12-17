@@ -5,19 +5,22 @@
 Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Ventoy) ou ser instalada em disco. O foco é ter um desktop simples e rápido, com privacidade por padrão e um conjunto de ferramentas ofensivas/forenses já disponível, sem transformar o sistema em um labirinto de configs.
 
 **Repositório oficial:** <https://github.com/anymousdark/anymous-os>  
-**Release 18.1-r4:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4>
+**Release 18.1-r5:** <https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5>
 
-[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-18.1--r4-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4)
+[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-18.1--r5-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
 
-> **Versão atual:** 18.1-r4 "Tahoe"
+> **Versão atual:** 18.1-r5 "Tahoe"
 > **Base:** Debian 13.8 trixie + Cutefish (Wayland)
 > **Volume da ISO:** `OA_LIVE`
 > **Boot:** BIOS legado + UEFI
 
 ---
 
-## Destaques da 18.1-r4
+## Destaques da 18.1-r5
 
+- **Instalador Anymous no live**: o Cutefish Installer foi recompilado com branding Anymous (textos, ícone, tema GRUB e label da partição) e usa `--bootloader-id=anymous`; o pacote é removido pelo próprio instalador no sistema destino.
+- **App de transferência 1.0.2**: o Anymous ISO Downloader incluído no live transfere com 32 chunks por parte, timeouts curtos e retry com backoff máximo de 8 s.
+- **`trust-desktop.sh` corrigido**: o `exit 0` prematuro impedia o marcador de confiança do lançador no ambiente de trabalho.
 - **Botões de janela à direita** (`:minimize,maximize,close`) no Qt, no GTK 3/4 e nos aplicativos do Cutefish.
 - **Correção dos apps Cutefish** por `LD_PRELOAD`: uma biblioteca pequena substitui apenas `WindowHeader::layout()`, sem recompilar o toolkit nem o Skia.
 - **Barra superior removida** do compositor: as janelas usam a tela inteira, sem faixa reservada.
@@ -73,17 +76,18 @@ Anymous é uma ISO híbrida BIOS/UEFI feita para rodar direto do pendrive (Vento
 
 ## Baixar ISO
 
-A ISO 18.1-r4 tem **3,63 GiB** (3.897.638.912 bytes). O GitHub limita cada
-arquivo de release a 2 GiB, por isso a ISO é publicada em **2 partes** que
+A ISO 18.1-r5 tem **4,42 GiB** (4.747.051.008 bytes). O GitHub limita cada
+arquivo de release a 2 GiB, por isso a ISO é publicada em **3 partes** que
 devem ser baixadas e unidas:
 
-**<https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r4>**
+**<https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5>**
 
 | Arquivo | Tamanho | SHA256 |
 |---|---:|---|
-| `Anymous-18.1-r4-amd64.iso.part-00` | 1.992.294.400 bytes | `712273074e4939024c467764685ee4c67a4775c97ec4e82351a08fcc2af7b0ad` |
-| `Anymous-18.1-r4-amd64.iso.part-01` | 1.905.344.512 bytes | `8ae30baffe031e6fd769def71df736b0e5fb3fb107255371a3494a6e5dd8adab` |
-| **ISO completa (após juntar)** | **3.897.638.912 bytes** | **`fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7`** |
+| `Anymous-18.1-r5-amd64.iso.part-00` | 1.992.294.400 bytes | `1d6f3bdb034be1847d826be7474347a1d935a1b541ce2f3e4d5d8ea546fc4e29` |
+| `Anymous-18.1-r5-amd64.iso.part-01` | 1.992.294.400 bytes | `8e14783f74575599e9e376f917731842be9eb8584696c0df0047453e189b579e` |
+| `Anymous-18.1-r5-amd64.iso.part-02` | 762.462.208 bytes | `ffd45c788689ee5a175566d217dcae6f9e6da1becdd31d4b29b95c4f8c81b699` |
+| **ISO completa (após juntar)** | **4.747.051.008 bytes** | **`2ff66e57c6363afb9f6944a0d4200752b04b0a46224530fc613ab526a2045ced`** |
 
 O guia completo, com comandos para Linux, macOS e Windows, está em
 [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
@@ -91,18 +95,19 @@ O guia completo, com comandos para Linux, macOS e Windows, está em
 ### Baixar pelo terminal
 
 ```bash
-BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4
-mkdir -p ~/Downloads/anymous-18.1-r4 && cd ~/Downloads/anymous-18.1-r4
-curl -fL -O "$BASE/Anymous-18.1-r4-amd64.iso.part-00"
-curl -fL -O "$BASE/Anymous-18.1-r4-amd64.iso.part-01"
+BASE=https://github.com/anymousdark/anymous-os/releases/download/v18.1-r5
+mkdir -p ~/Downloads/anymous-18.1-r5 && cd ~/Downloads/anymous-18.1-r5
+curl -fL -O "$BASE/Anymous-18.1-r5-amd64.iso.part-00"
+curl -fL -O "$BASE/Anymous-18.1-r5-amd64.iso.part-01"
+curl -fL -O "$BASE/Anymous-18.1-r5-amd64.iso.part-02"
 curl -fL -O "$BASE/SHA256SUMS.parts"
 sha256sum -c SHA256SUMS.parts
-cat Anymous-18.1-r4-amd64.iso.part-* > Anymous-18.1-r4-amd64.iso
-sha256sum Anymous-18.1-r4-amd64.iso
+cat Anymous-18.1-r5-amd64.iso.part-* > Anymous-18.1-r5-amd64.iso
+sha256sum Anymous-18.1-r5-amd64.iso
 ```
 
 O hash final tem de ser
-`fd0a42a0b2c1cdea9e7dec876626bbab8259517b77e8cbdab05f5563d005b3b7`.
+`2ff66e57c6363afb9f6944a0d4200752b04b0a46224530fc613ab526a2045ced`.
 No Windows, use `copy /b`; no macOS, use `shasum -a 256`.
 
 ### Script pronto
@@ -111,11 +116,11 @@ O repositório inclui `scripts/baixar-iso.sh`, que baixa, verifica as partes,
 junta e confere o SHA256 final:
 
 ```bash
-curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/baixar-iso.sh
+curl -fL -O https://github.com/anymousdark/anymous-os/releases/download/v18.1-r5/baixar-iso.sh
 bash baixar-iso.sh
 ```
 
-O destino padrão é `./anymous-18.1-r4`; passe outro diretório como primeiro
+O destino padrão é `./anymous-18.1-r5`; passe outro diretório como primeiro
 argumento se quiser.
 
 ### Gravar no Ventoy
@@ -154,7 +159,7 @@ O script:
 1. garante o `live-boot` e regenera o initramfs;
 2. remove `/etc/anymous-firstboot-done` e restos de builds antigas;
 3. roda `eggs remaster --anonymous --path /home/eggs`;
-4. renomeia a imagem para `Anymous-18.1-r4-amd64.iso`;
+4. renomeia a imagem para `Anymous-18.1-r5-amd64.iso`;
 5. calcula o SHA256 e grava `SHA256SUMS`.
 
 Para copiar para o Ventoy no fim:
@@ -213,6 +218,7 @@ sudo ./scripts/patch-compositor.sh /caminho/para/cutefish-compositor
 │   ├── ESTADO-BUILD-18.1.md
 │   ├── ESTADO-BUILD-18.1-r3.md
 │   ├── ESTADO-BUILD-18.1-r4.md
+│   ├── ESTADO-BUILD-18.1-r5.md
 │   └── ESTADO-BUILD.md          # histórico da 12.8
 ├── overlay/                     # camada aplicada sobre o sistema
 │   ├── etc/
@@ -244,7 +250,7 @@ O Waydroid é instalado a partir do repositório oficial (`repo.waydro.id`, trix
 - dados do usuário em `~/.local/share/waydroid`;
 - `lxc` e `iptables` como dependências.
 
-> **Imagens fora da ISO (18.1-r4):** para reduzir o tamanho, as imagens em
+> **Imagens fora da ISO (18.1-r5):** para reduzir o tamanho, as imagens em
 > `/var/lib/waydroid/images` (~2,3 GB) não são incluídas na ISO. O pacote
 > continua instalado; na primeira utilização execute `sudo waydroid init`
 > (requer internet). O sistema instalado em disco mantém as imagens que já tem.
@@ -284,6 +290,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 ## Estado, regras e histórico
 
 - [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
+- [`docs/ESTADO-BUILD-18.1-r5.md`](docs/ESTADO-BUILD-18.1-r5.md): estado detalhado da revisão 18.1-r5 (instalador Anymous no live, app 1.0.2, `trust-desktop.sh`).
 - [`docs/ESTADO-BUILD-18.1-r4.md`](docs/ESTADO-BUILD-18.1-r4.md): estado detalhado da revisão 18.1-r4 (loop “Reset System”, menu de 10 s, `loop` do Waydroid, build e testes).
 - [`docs/ESTADO-BUILD-18.1-r3.md`](docs/ESTADO-BUILD-18.1-r3.md): estado da revisão 18.1-r3 (stub `EFI/BOOT`, imagens do Waydroid fora da ISO).
 - [`docs/ESTADO-BUILD-18.1.md`](docs/ESTADO-BUILD-18.1.md): estado detalhado da build 18.1, correções e testes.

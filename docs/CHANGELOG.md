@@ -1,5 +1,20 @@
 # Changelog — Anymous
 
+## 18.1-r5 "Tahoe" — 17/12/2026
+
+- Instalador Anymous incluído no sistema live: Cutefish Installer recompilado
+  com branding Anymous (textos, ícone, tema GRUB, label da partição) e
+  `--bootloader-id=anymous` (nunca `EFI/debian`). O pacote é removido pelo
+  próprio instalador no sistema destino.
+- Corrigido o `trust-desktop.sh` no live: o `exit 0` prematuro impedia o
+  marcador de confiança do lançador no ambiente de trabalho.
+- App de transferência Anymous ISO Downloader 1.0.2 incluída no live.
+- ISO 18.1-r5 gerada com `penguins-eggs`: 4.747.051.008 bytes (4,42 GiB),
+  SHA-256 `2ff66e57c6363afb9f6944a0d4200752b04b0a46224530fc613ab526a2045ced`,
+  em 3 partes. ISO montada e verificada: instalador e autostart presentes,
+  app 1.0.2, `--bootloader-id=anymous`, `trust-desktop` corrigido,
+  `scripts/live` no initrd, sem `EFI/debian` e sem imagens do Waydroid.
+
 ## 18.1-r4 "Tahoe" — 09/12/2026
 
 - Corrigido o loop “Reset System” da HP: os stubs do GRUB passam a usar
