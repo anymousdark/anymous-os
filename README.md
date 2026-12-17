@@ -1,5 +1,20 @@
 <div align="center">
 
+### Quer a ISO sem usar o script?
+
+Instala a app gráfica **Anymous ISO Downloader 1.0.2** (também incluída no sistema live):
+
+[![Linux .deb](https://img.shields.io/badge/Linux-.deb-f6b25c?style=for-the-badge&logo=debian&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb)
+[![Windows Setup](https://img.shields.io/badge/Windows-Setup.exe-1b1f29?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-Setup.exe)
+[![Windows portátil](https://img.shields.io/badge/Windows-Port%C3%A1til-4a5568?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/Anymous-ISO-Downloader-1.0.2-win64.zip)
+[![Hashes](https://img.shields.io/badge/Hashes-SHA256SUMS.txt-2ea44f?style=for-the-badge&logo=checkmarx&logoColor=white)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/SHA256SUMS.txt)
+
+</div>
+
+---
+
+<div align="center">
+
 <img src="overlay/usr/share/backgrounds/anymous/anymous-logo.png" width="150" alt="Anymous">
 
 # Anymous 18.1 "Tahoe"
