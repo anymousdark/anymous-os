@@ -4,6 +4,8 @@
 #include <cstdio>
 #include <cstring>
 #include <ctime>
+#include <map>
+#include <set>
 #include <unordered_map>
 #include <pwd.h>
 #include <sys/types.h>
@@ -170,18 +172,35 @@ std::vector<std::string> selectedUris(App* app)
             continue;
         gchar* uri = nullptr;
         gtk_tree_model_get(model, &iter, ColumnUri, &uri, -1);
-        if (uri) {
+        if (uri && *uri)
             uris.push_back(uri);
-            g_free(uri);
-        }
+        g_free(uri);
     }
     g_list_free_full(rows, reinterpret_cast<GDestroyNotify>(gtk_tree_path_free));
     return uris;
 }
 
+int countLeafRows(App* app)
+{
+    if (!app->store)
+        return 0;
+    int count = 0;
+    GtkTreeModel* model = GTK_TREE_MODEL(app->store);
+    GtkTreeIter group;
+    if (!gtk_tree_model_get_iter_first(model, &group))
+        return 0;
+    do {
+        GtkTreeIter child;
+        if (gtk_tree_model_iter_children(model, &child, &group)) do {
+            ++count;
+        } while (gtk_tree_model_iter_next(model, &child));
+    } while (gtk_tree_model_iter_next(model, &group));
+    return count;
+}
+
 void updateStatus(App* app)
 {
-    const int items = gtk_tree_model_iter_n_children(GTK_TREE_MODEL(app->store), nullptr);
+    const int items = countLeafRows(app);
     const int selected =
         gtk_tree_selection_count_selected_rows(gtk_tree_view_get_selection(GTK_TREE_VIEW(app->tree)));
 
@@ -278,12 +297,37 @@ void rebuildPathBar(App* app)
     g_object_unref(file);
 }
 
+std::string groupForName(const std::string& name, bool isDir)
+{
+    if (isDir)
+        return "Pastas";
+
+    const std::string icon = iconIdForName(name.c_str(), false);
+    if (icon == "image") return "Imagens";
+    if (icon == "audio") return "Áudio";
+    if (icon == "video") return "Vídeo";
+    if (icon == "archive" || icon == "deb" || icon == "rpm" || icon == "iso") return "Arquivos";
+    if (icon == "exe") return "Executáveis";
+    if (icon == "pdf" || icon == "document" || icon == "book" || icon == "markdown" || icon == "text")
+        return "Documentos";
+    if (icon == "font") return "Tipos de letra";
+    if (icon == "key") return "Chaves e seguros";
+
+    static const std::set<std::string> code = {
+        "c", "cpp", "python", "javascript", "typescript", "react", "json", "html", "css", "shell",
+        "yaml", "xml", "toml", "config", "sql", "go", "rust", "java", "jar", "php", "ruby", "lua",
+        "swift", "kotlin", "dart", "docker", "make", "cmake"};
+    if (code.count(icon))
+        return "Código";
+    return "Outros";
+}
+
 void reload(App* app)
 {
     if (app->currentUri.empty())
         return;
 
-    gtk_list_store_clear(app->store);
+    gtk_tree_store_clear(app->store);
 
     GFile* directory = g_file_new_for_uri(app->currentUri.c_str());
     GError* error = nullptr;
@@ -374,16 +418,35 @@ void reload(App* app)
         return g_utf8_collate(a.name.c_str(), b.name.c_str()) < 0;
     });
 
+    std::map<std::string, std::vector<Row*>> grouped;
+    for (Row& row : rows)
+        grouped[groupForName(row.name, row.isDir)].push_back(&row);
+
+    static const char* order[] = {"Pastas",  "Documentos", "Imagens",     "Áudio",   "Vídeo",
+                                  "Código",  "Arquivos",   "Executáveis", "Tipos de letra",
+                                  "Chaves e seguros", "Outros"};
+
     GtkTreeIter iter;
-    for (Row& row : rows) {
-        gtk_list_store_append(app->store, &iter);
-        gtk_list_store_set(app->store, &iter, ColumnIcon, row.icon, ColumnName, row.name.c_str(), ColumnSize,
-                           row.size.c_str(), ColumnDate, row.date.c_str(), ColumnUri, row.uri.c_str(),
-                           ColumnIsDir, row.isDir, -1);
-        if (row.icon)
-            g_object_unref(row.icon);
+    for (const char* group : order) {
+        const auto found = grouped.find(group);
+        if (found == grouped.end() || found->second.empty())
+            continue;
+        gtk_tree_store_append(app->store, &iter, nullptr);
+        const std::string title = std::string(group) + "  (" + std::to_string(found->second.size()) + ")";
+        gtk_tree_store_set(app->store, &iter, ColumnIcon, nullptr, ColumnName, title.c_str(),
+                           ColumnSize, "", ColumnDate, "", ColumnUri, "", ColumnIsDir, TRUE, -1);
+        for (Row* row : found->second) {
+            GtkTreeIter child;
+            gtk_tree_store_append(app->store, &child, &iter);
+            gtk_tree_store_set(app->store, &child, ColumnIcon, row->icon, ColumnName, row->name.c_str(),
+                               ColumnSize, row->size.c_str(), ColumnDate, row->date.c_str(),
+                               ColumnUri, row->uri.c_str(), ColumnIsDir, row->isDir, -1);
+            if (row->icon)
+                g_object_unref(row->icon);
+        }
     }
 
+    gtk_tree_view_expand_all(GTK_TREE_VIEW(app->tree));
     if (app->emptyLabel)
         gtk_widget_set_visible(app->emptyLabel, rows.empty());
     updateStatus(app);
@@ -759,14 +822,14 @@ int runCommand(const std::vector<std::string>& arguments, const std::string& wor
                      G_SPAWN_SEARCH_PATH, nullptr, nullptr, nullptr, &standardError, &status, &error);
     if (!started) {
         if (error) {
-            std::fprintf(stderr, "anymous-files: %s\n", error->message);
+            std::fprintf(stderr, "encrypt-ui: %s\n", error->message);
             g_error_free(error);
         }
         g_free(standardError);
         return -1;
     }
     if (standardError && *standardError)
-        std::fprintf(stderr, "anymous-files: %s\n", standardError);
+        std::fprintf(stderr, "encrypt-ui: %s\n", standardError);
     g_free(standardError);
     return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
@@ -1033,6 +1096,159 @@ void decryptSelection(App* app)
     reload(app);
 }
 
+std::optional<std::string> askText(App* app, const char* title, const char* label, const char* initial = nullptr)
+{
+    GtkWidget* dialog = gtk_dialog_new_with_buttons(title, GTK_WINDOW(app->window), GTK_DIALOG_MODAL,
+                                                   "Cancelar", GTK_RESPONSE_CANCEL, "Continuar",
+                                                   GTK_RESPONSE_ACCEPT, nullptr);
+    GtkWidget* area = gtk_dialog_get_content_area(GTK_DIALOG(dialog));
+    GtkWidget* box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 6);
+    gtk_widget_set_margin_start(box, 12);
+    gtk_widget_set_margin_end(box, 12);
+    gtk_widget_set_margin_top(box, 8);
+    gtk_widget_set_margin_bottom(box, 8);
+    GtkWidget* textLabel = gtk_label_new(label);
+    gtk_widget_set_halign(textLabel, GTK_ALIGN_START);
+    GtkWidget* entry = gtk_entry_new();
+    gtk_entry_set_text(GTK_ENTRY(entry), initial ? initial : "");
+    gtk_box_pack_start(GTK_BOX(box), textLabel, FALSE, FALSE, 0);
+    gtk_box_pack_start(GTK_BOX(box), entry, FALSE, FALSE, 0);
+    gtk_container_add(GTK_CONTAINER(area), box);
+    gtk_widget_show_all(dialog);
+
+    std::optional<std::string> result;
+    if (gtk_dialog_run(GTK_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT) {
+        const char* text = gtk_entry_get_text(GTK_ENTRY(entry));
+        if (text && *text)
+            result = text;
+    }
+    gtk_widget_destroy(dialog);
+    return result;
+}
+
+void encryptToRecipient(App* app)
+{
+    const auto uris = selectedUris(app);
+    const std::string directory = currentDirectoryPath(app);
+    if (uris.empty() || directory.empty()) {
+        setStatus(app, "Selecione ficheiros numa pasta local");
+        return;
+    }
+
+    auto recipient = askText(app, "Encriptar para chave", "Destinatário (email ou ID da chave GPG):");
+    if (!recipient)
+        return;
+
+    int done = 0;
+    for (const auto& uri : uris) {
+        GFile* file = g_file_new_for_uri(uri.c_str());
+        char* pathText = g_file_get_path(file);
+        g_object_unref(file);
+        if (!pathText)
+            continue;
+        const std::string path = pathText;
+        g_free(pathText);
+        const std::string output = path + ".gpg";
+        const std::vector<std::string> command = {"gpg", "--batch", "--yes", "--encrypt", "--recipient",
+                                                 *recipient, "-o", output, path};
+        if (runCommand(command, directory) == 0)
+            ++done;
+    }
+    setStatus(app, done ? std::to_string(done) + " ficheiro(s) encriptado(s)" : "Nada foi encriptado");
+    reload(app);
+}
+
+void signSelection(App* app)
+{
+    const auto uris = selectedUris(app);
+    const std::string directory = currentDirectoryPath(app);
+    if (uris.empty() || directory.empty())
+        return;
+
+    auto passphrase = askPassphrase(app, "Assinar", false);
+    if (!passphrase)
+        return;
+
+    int done = 0;
+    for (const auto& uri : uris) {
+        GFile* file = g_file_new_for_uri(uri.c_str());
+        char* pathText = g_file_get_path(file);
+        g_object_unref(file);
+        if (!pathText)
+            continue;
+        const std::string path = pathText;
+        g_free(pathText);
+
+        const std::string output = path + ".asc";
+        char* quotedOutput = g_shell_quote(output.c_str());
+        char* quotedSource = g_shell_quote(path.c_str());
+        const std::string command = "gpg --batch --yes --armor --detach-sign --passphrase-fd 0 -o " +
+                                    std::string(quotedOutput) + " " + quotedSource;
+        g_free(quotedOutput);
+        g_free(quotedSource);
+        if (runCommandWithInput(command, *passphrase + "\n") == 0)
+            ++done;
+    }
+    setStatus(app, done ? std::to_string(done) + " assinatura(s) criada(s)" : "Nada foi assinado");
+    reload(app);
+}
+
+void verifySignatures(App* app)
+{
+    const auto uris = selectedUris(app);
+    if (uris.empty())
+        return;
+
+    std::string report;
+    for (const auto& uri : uris) {
+        GFile* file = g_file_new_for_uri(uri.c_str());
+        char* pathText = g_file_get_path(file);
+        g_object_unref(file);
+        if (!pathText)
+            continue;
+        const std::string path = pathText;
+        g_free(pathText);
+
+        gchar* argv[] = {const_cast<char*>("gpg"), const_cast<char*>("--verify"),
+                         const_cast<char*>(path.c_str()), nullptr};
+        gint status = 0;
+        gchar* output = nullptr;
+        gchar* errors = nullptr;
+        GError* error = nullptr;
+        g_spawn_sync(nullptr, argv, nullptr, G_SPAWN_SEARCH_PATH, nullptr, nullptr, &output, &errors,
+                     &status, &error);
+        const bool ok = !error && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+        report += std::string(ok ? "✓ " : "✗ ") + path + "\n" +
+                  (errors && *errors ? errors : (output && *output ? output : "")) + "\n";
+        g_free(output);
+        g_free(errors);
+        if (error)
+            g_error_free(error);
+    }
+
+    GtkWidget* dialog = gtk_message_dialog_new(GTK_WINDOW(app->window), GTK_DIALOG_MODAL, GTK_MESSAGE_INFO,
+                                              GTK_BUTTONS_CLOSE, "Verificação de assinaturas");
+    gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog), "%s", report.c_str());
+    gtk_dialog_run(GTK_DIALOG(dialog));
+    gtk_widget_destroy(dialog);
+}
+
+void manageKeys(App* app)
+{
+    if (g_find_program_in_path("seahorse")) {
+        g_spawn_command_line_async("seahorse", nullptr);
+    } else if (g_find_program_in_path("kgpg")) {
+        g_spawn_command_line_async("kgpg", nullptr);
+    } else {
+        GtkWidget* dialog = gtk_message_dialog_new(GTK_WINDOW(app->window), GTK_DIALOG_MODAL,
+                                                  GTK_MESSAGE_INFO, GTK_BUTTONS_CLOSE, "Gerir chaves");
+        gtk_message_dialog_format_secondary_text(GTK_MESSAGE_DIALOG(dialog),
+                                                "Instala o Seahorse (ou KGpg) para gerir as chaves GPG.");
+        gtk_dialog_run(GTK_DIALOG(dialog));
+        gtk_widget_destroy(dialog);
+    }
+}
+
 std::string permissionString(guint32 mode)
 {
     static const char bits[] = "rwxrwxrwx";
@@ -1148,7 +1364,7 @@ void showCrumbs(App* app)
     gtk_widget_grab_focus(app->tree);
 }
 
-void onRowActivated(GtkTreeView*, GtkTreePath* path, GtkTreeViewColumn*, gpointer data)
+void onRowActivated(GtkTreeView* view, GtkTreePath* path, GtkTreeViewColumn*, gpointer data)
 {
     auto* app = static_cast<App*>(data);
     GtkTreeIter iter;
@@ -1157,13 +1373,28 @@ void onRowActivated(GtkTreeView*, GtkTreePath* path, GtkTreeViewColumn*, gpointe
     gchar* uri = nullptr;
     gboolean isDir = FALSE;
     gtk_tree_model_get(GTK_TREE_MODEL(app->store), &iter, ColumnUri, &uri, ColumnIsDir, &isDir, -1);
-    if (uri) {
-        if (isDir)
-            navigateTo(app, uri, true);
+    if (!uri || !*uri) {
+        if (gtk_tree_view_row_expanded(view, path))
+            gtk_tree_view_collapse_row(view, path);
         else
-            openFile(app, uri);
+            gtk_tree_view_expand_row(view, path, FALSE);
         g_free(uri);
+        return;
     }
+    if (isDir)
+        navigateTo(app, uri, true);
+    else
+        openFile(app, uri);
+    g_free(uri);
+}
+
+void nameColumnData(GtkTreeViewColumn*, GtkCellRenderer* renderer, GtkTreeModel* model, GtkTreeIter* iter,
+                    gpointer)
+{
+    gchar* uri = nullptr;
+    gtk_tree_model_get(model, iter, ColumnUri, &uri, -1);
+    g_object_set(renderer, "weight", (uri && *uri) ? PANGO_WEIGHT_NORMAL : PANGO_WEIGHT_BOLD, nullptr);
+    g_free(uri);
 }
 
 void onTreeButtonPress(GtkWidget*, GdkEventButton* event, gpointer data)
@@ -1202,6 +1433,12 @@ void onTreeButtonPress(GtkWidget*, GdkEventButton* event, gpointer data)
     addItem("Extrair aqui", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { extractSelection(static_cast<App*>(data)); }));
     addItem("Encriptar…", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { encryptSelection(static_cast<App*>(data)); }));
     addItem("Desencriptar", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { decryptSelection(static_cast<App*>(data)); }));
+    addItem("Encriptar para chave…",
+            G_CALLBACK(+[](GtkMenuItem*, gpointer data) { encryptToRecipient(static_cast<App*>(data)); }));
+    addItem("Assinar…", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { signSelection(static_cast<App*>(data)); }));
+    addItem("Verificar assinatura",
+            G_CALLBACK(+[](GtkMenuItem*, gpointer data) { verifySignatures(static_cast<App*>(data)); }));
+    addItem("Gerir chaves", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { manageKeys(static_cast<App*>(data)); }));
     addSeparator();
     addItem("Propriedades", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { showProperties(static_cast<App*>(data)); }));
     addItem("Nova pasta", G_CALLBACK(+[](GtkMenuItem*, gpointer data) { newFolder(static_cast<App*>(data)); }));
@@ -1365,9 +1602,9 @@ App* appCreate()
     App* app = new App();
 
     app->window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
-    gtk_window_set_title(GTK_WINDOW(app->window), "Ficheiros");
+    gtk_window_set_title(GTK_WINDOW(app->window), "Encrypt");
     gtk_window_set_default_size(GTK_WINDOW(app->window), 1000, 680);
-    gtk_window_set_icon_name(GTK_WINDOW(app->window), "anymous-files");
+    gtk_window_set_icon_name(GTK_WINDOW(app->window), "encrypt-ui");
     gtk_window_set_position(GTK_WINDOW(app->window), GTK_WIN_POS_CENTER);
     GdkGeometry hints = {};
     hints.min_width = 640;
@@ -1377,7 +1614,7 @@ App* appCreate()
     g_signal_connect(app->window, "key-press-event", G_CALLBACK(onWindowKeyPress), app);
 
     app->header = gtk_header_bar_new();
-    gtk_header_bar_set_title(GTK_HEADER_BAR(app->header), "Ficheiros");
+    gtk_header_bar_set_title(GTK_HEADER_BAR(app->header), "Encrypt");
     gtk_header_bar_set_show_close_button(GTK_HEADER_BAR(app->header), TRUE);
     gtk_window_set_titlebar(GTK_WINDOW(app->window), app->header);
 
@@ -1457,7 +1694,7 @@ App* appCreate()
     gtk_widget_set_size_request(placesScroll, 190, -1);
     gtk_paned_pack1(GTK_PANED(paned), placesScroll, FALSE, FALSE);
 
-    app->store = gtk_list_store_new(ColumnCount, GDK_TYPE_PIXBUF, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
+    app->store = gtk_tree_store_new(ColumnCount, GDK_TYPE_PIXBUF, G_TYPE_STRING, G_TYPE_STRING, G_TYPE_STRING,
                                    G_TYPE_STRING, G_TYPE_BOOLEAN);
     app->tree = gtk_tree_view_new_with_model(GTK_TREE_MODEL(app->store));
     gtk_tree_view_set_headers_visible(GTK_TREE_VIEW(app->tree), TRUE);
@@ -1471,6 +1708,7 @@ App* appCreate()
     gtk_tree_view_column_pack_start(nameColumn, nameRenderer, TRUE);
     gtk_tree_view_column_set_attributes(nameColumn, nameRenderer, "text", ColumnName, nullptr);
     gtk_tree_view_column_set_expand(nameColumn, TRUE);
+    gtk_tree_view_column_set_cell_data_func(nameColumn, nameRenderer, nameColumnData, nullptr, nullptr);
     gtk_tree_view_column_set_min_width(nameColumn, 220);
     gtk_tree_view_column_set_title(nameColumn, "Nome");
     gtk_tree_view_column_set_sort_column_id(nameColumn, ColumnName);

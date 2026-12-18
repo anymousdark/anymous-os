@@ -31,7 +31,7 @@ struct App {
     GtkWidget* up = nullptr;
     GtkWidget* places = nullptr;
     GtkWidget* tree = nullptr;
-    GtkListStore* store = nullptr;
+    GtkTreeStore* store = nullptr;
     GtkWidget* statusLeft = nullptr;
     GtkWidget* statusRight = nullptr;
     GtkWidget* emptyLabel = nullptr;

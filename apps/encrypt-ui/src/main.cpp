@@ -35,7 +35,7 @@ int relaunchAsAdministrator(int argc, char** argv)
 {
     const char* pkexec = "/usr/bin/pkexec";
     if (access(pkexec, X_OK) != 0) {
-        std::fprintf(stderr, "anymous-files: pkexec não encontrado; execute com sudo.\n");
+        std::fprintf(stderr, "encrypt-ui: pkexec não encontrado; execute com sudo.\n");
         return 1;
     }
 
@@ -58,7 +58,7 @@ int relaunchAsAdministrator(int argc, char** argv)
         args.push_back(argv[i]);
     args.push_back(nullptr);
 
-    std::fprintf(stderr, "anymous-files: a pedir privilégios de administrador...\n");
+    std::fprintf(stderr, "encrypt-ui: a pedir privilégios de administrador...\n");
     execv(pkexec, args.data());
     std::perror("pkexec");
     return 127;
@@ -120,8 +120,8 @@ int main(int argc, char** argv)
     gtk_init(&argc, &argv);
     applyTheme();
 
-    g_set_application_name("Anymous Ficheiros");
-    g_set_prgname("anymous-files");
+    g_set_application_name("Encrypt");
+    g_set_prgname("encrypt-ui");
 
     if (smoke) {
         GError* resourceError = nullptr;

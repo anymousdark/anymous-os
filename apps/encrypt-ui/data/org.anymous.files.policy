@@ -9,13 +9,13 @@
   <action id="org.anymous.files.run">
     <description>Gestor de ficheiros com privilégios administrativos</description>
     <message>É necessária autenticação para abrir o gestor de ficheiros como administrador.</message>
-    <icon_name>anymous-files</icon_name>
+    <icon_name>encrypt</icon_name>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
       <allow_active>auth_admin</allow_active>
     </defaults>
-    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/anymous-files</annotate>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/local/bin/encrypt-ui</annotate>
     <annotate key="org.freedesktop.policykit.exec.allow_gui">true</annotate>
   </action>
 </policyconfig>

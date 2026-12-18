@@ -4,7 +4,7 @@
 # Requer: penguins-eggs, xorriso, mksquashfs, live-boot.
 set -euo pipefail
 
-VERSION="18.3-mini"
+VERSION="18.5-mini"
 BASE="/home/eggs"
 FINAL="$BASE/Anymous-${VERSION}-amd64.iso"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
