@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Anymous 18.5 Skoll Night">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0d12"/>
+      <stop offset="1" stop-color="#1b1f29"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.84" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#f6b25c" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#f6b25c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6b25c"/>
+      <stop offset="1" stop-color="#e28d33"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f7f4ec"/>
+      <stop offset="0.5" stop-color="#f6b25c"/>
+      <stop offset="1" stop-color="#f7f4ec"/>
+      <animate attributeName="x1" values="-1;0;-1" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0;1;0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect width="1280" height="320" fill="url(#glow)">
+    <animate attributeName="opacity" values="0.65;1;0.65" dur="6s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#amber)" opacity="0.9"/>
+
+  <g transform="translate(1072 160)" fill="none">
+    <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="48s"
+                      repeatCount="indefinite" additive="sum"/>
+    <circle r="124" stroke="#f6b25c" stroke-opacity="0.18" stroke-width="2"/>
+    <circle r="88" stroke="#f6b25c" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="6 10">
+      <animate attributeName="stroke-dashoffset" values="0;-64" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="54" stroke="#f6b25c" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="2 8">
+      <animate attributeName="stroke-dashoffset" values="0;40" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="20" fill="#f6b25c" fill-opacity="0.85" stroke="none">
+      <animate attributeName="fill-opacity" values="0.55;0.95;0.55" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="6" fill="#0b0d12" stroke="none"/>
+    <path d="M-124 0 A124 124 0 0 1 124 0" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+    <path d="M-88 0 A88 88 0 0 0 88 0" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+  </g>
+
+  <text x="88" y="126" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="12" fill="url(#shine)">ANYMOUS</text>
+  <text x="92" y="176" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="5" fill="#f6b25c">18.5 · SKOLL NIGHT</text>
+  <rect x="535" y="156" width="3" height="24" fill="#f6b25c">
+    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+  <text x="92" y="220" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif" font-size="19" fill="#a9b1c3">Linux leve · privado · pronto para testes de segurança</text>
+  <rect x="92" y="252" width="76" height="3" rx="1.5" fill="url(#amber)">
+    <animate attributeName="width" values="76;140;76" dur="5s" repeatCount="indefinite"/>
+  </rect>
+</svg>

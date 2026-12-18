@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.2 Skoll Night">
+<img src="docs/assets/banner-animated.svg" width="100%" alt="Anymous 18.5 Skoll Night">
 
-[![Release](https://img.shields.io/badge/release-18.2--mini-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases)
+[![Release](https://img.shields.io/badge/release-18.5--mini-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases)
 [![Base](https://img.shields.io/badge/base-Debian%2013.8%20%2B%20Cutefish-1b1f29?style=flat-square)](#)
 [![Boot](https://img.shields.io/badge/boot-BIOS%20%2B%20UEFI-4a5568?style=flat-square)](#)
 [![ISO](https://img.shields.io/badge/ISO-OA__LIVE-f6b25c?style=flat-square)](#)

@@ -22,7 +22,7 @@ Cutefish**.
 | Boot | BIOS legado + UEFI (El Torito) |
 | Autologin | usuário `live` no `cutefish-dm` |
 
-O codename da linha 18.x passou de "Tahoe" para **"Skoll Night"**.
+O codename da linha 18.x é **"Skoll Night"**.
 
 ---
 

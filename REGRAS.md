@@ -33,8 +33,7 @@
 - Após incluir o instalador Anymous (base Cutefish Installer com branding e
   `--bootloader-id=anymous`), a app de transferência 1.0.2 e a correção do
   `trust-desktop.sh` no sistema live, a versão passou a ser **18.1-r5**.
-- O codename da linha 18.x passou de "Tahoe" para **"Skoll Night"** a pedido do
-  usuário (17/12/2026).
+- O codename da linha 18.x é **"Skoll Night"** (a pedido do usuário).
 - Após criar a edição **mini** (sem ferramentas de hacking, com exclusões de
   bundles grandes e compressão zstd 19), a versão passou a ser **18.2-mini**.
 - **Só lançar/distribuir uma nova ISO quando não houver mais alterações pendentes.**

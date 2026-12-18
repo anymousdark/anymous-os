@@ -18,7 +18,7 @@
 
 ## 18.2-mini "Skoll Night" — 18/12/2026
 
-- Codename da linha 18.x renomeado de "Tahoe" para **"Skoll Night"**.
+- Codename da linha 18.x: **"Skoll Night"**.
 - Nova edição **mini**: remoção das ferramentas de hacking e de pacotes extra
   dentro do LiveRoot (sem tocar no sistema real), com exclusão de bundles
   grandes (Flatpak, Metasploit, AAVMF) e compressão zstd 19.
