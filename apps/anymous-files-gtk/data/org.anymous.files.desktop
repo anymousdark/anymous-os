@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Anymous Ficheiros
+GenericName=Gestor de ficheiros
+Comment=Gestor de ficheiros com acesso administrativo
+Exec=anymous-files
+Icon=anymous-files
+Terminal=false
+Categories=System;FileManager;
+MimeType=inode/directory;
+Keywords=files;ficheiros;gestor;pastas;
+StartupNotify=true
+StartupWMClass=anymous-files

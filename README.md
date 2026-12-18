@@ -1,13 +1,13 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.1 Skoll Night">
+<img src="docs/assets/banner.svg" width="100%" alt="Anymous 18.2 Skoll Night">
 
-[![Release](https://img.shields.io/badge/release-18.1--r5-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
+[![Release](https://img.shields.io/badge/release-18.2--mini-e28d33?style=flat-square)](https://github.com/anymousdark/anymous-os/releases)
 [![Base](https://img.shields.io/badge/base-Debian%2013.8%20%2B%20Cutefish-1b1f29?style=flat-square)](#)
 [![Boot](https://img.shields.io/badge/boot-BIOS%20%2B%20UEFI-4a5568?style=flat-square)](#)
 [![ISO](https://img.shields.io/badge/ISO-OA__LIVE-f6b25c?style=flat-square)](#)
 
-[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-4%2C42%20GiB-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases/tag/v18.1-r5)
+[![Baixar ISO](https://img.shields.io/badge/Baixar%20ISO-2%2C34%20GiB-2ea44f?style=for-the-badge&logo=github)](https://github.com/anymousdark/anymous-os/releases)
 [![App gráfica](https://img.shields.io/badge/App-gr%C3%A1fica-f6b25c?style=for-the-badge&logo=electron)](https://github.com/anymousdark/anymous-os/releases/download/v18.1-r4/anymous-iso-downloader_1.0.2_amd64.deb)
 
 ### Quer a ISO sem usar o script?
@@ -33,13 +33,26 @@ disponível, sem transformar o sistema num labirinto de configs.
 | **Kernel** | 6.12 (Debian) |
 | **Boot** | BIOS legado + UEFI (El Torito) |
 | **Volume da ISO** | `OA_LIVE` |
-| **ISO 18.1-r5** | 4,42 GiB · 3 partes |
+| **ISO completa (18.1-r5)** | 4,42 GiB · 3 partes |
+| **ISO mini (18.2-mini)** | 2,34 GiB |
 
 **Repositório oficial:** <https://github.com/anymousdark/anymous-os>
 
 ---
 
 ## ✨ Destaques
+
+### Edição mini
+
+A **18.2-mini** tem 2,34 GiB: as ferramentas de hacking e os grandes bundles
+saem do live, mas o desktop Cutefish, o instalador, o Waydroid e as apps do dia
+a dia ficam. Ver [`docs/ESTADO-BUILD-18.2-mini.md`](docs/ESTADO-BUILD-18.2-mini.md).
+
+### Gestor de ficheiros próprio
+
+O **Anymous Ficheiros** (`anymous-files`, GTK3): ícones por tipo de ficheiro,
+compressão ZIP/TAR, encriptação GPG AES-256, propriedades e pesquisa. Corre
+como administrador através de `pkexec`.
 
 ### Instalador Anymous no live
 
@@ -116,7 +129,7 @@ de 8 s. Também está disponível para Linux e Windows em
 
 ## ⬇️ Download
 
-### ISO
+### ISO completa · 18.1-r5
 
 A ISO 18.1-r5 tem **4,42 GiB** (4.747.051.008 bytes). O GitHub limita cada
 arquivo de release a 2 GiB, por isso é publicada em **3 partes** que devem ser
@@ -133,6 +146,18 @@ baixadas e unidas.
 
 O guia completo, com comandos para Linux, macOS e Windows, está em
 [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
+
+### ISO mini · 18.2-mini
+
+A ISO mini tem **2,34 GiB** (2.514.124.800 bytes): desktop Cutefish completo,
+instalador Anymous e gestor de ficheiros, sem as ferramentas de hacking.
+
+| Arquivo | Tamanho | SHA256 |
+|---|---:|---|
+| `Anymous-18.2-mini-amd64.iso` | 2.514.124.800 bytes | `ce996786e6183d2fbfc55533f147801c6b8be4b270440057c0d2579c8dbcda19` |
+
+> A publicação da mini no GitHub está pendente do upload das partes; até lá a
+> ISO é distribuída pelo Ventoy.
 
 <details>
 <summary><b>Baixar pelo terminal</b></summary>
@@ -235,7 +260,7 @@ O script:
 1. garante o `live-boot` e regenera o initramfs;
 2. remove `/etc/anymous-firstboot-done` e restos de builds antigas;
 3. roda `eggs remaster --anonymous --path /home/eggs`;
-4. renomeia a imagem para `Anymous-18.1-r5-amd64.iso`;
+4. renomeia a imagem para `Anymous-18.2-mini-amd64.iso`;
 5. calcula o SHA256 e grava `SHA256SUMS`.
 
 Para copiar para o Ventoy no fim:
@@ -342,6 +367,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 ├── REGRAS.md
 ├── SHA256SUMS
 ├── SHA256SUMS.iso
+├── SHA256SUMS.mini
 ├── SHA256SUMS.parts
 ├── docs/
 │   ├── assets/banner.svg
@@ -351,6 +377,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 │   ├── ESTADO-BUILD-18.1-r3.md
 │   ├── ESTADO-BUILD-18.1-r4.md
 │   ├── ESTADO-BUILD-18.1-r5.md
+│   ├── ESTADO-BUILD-18.2-mini.md
 │   └── ESTADO-BUILD.md          # histórico da 12.8
 ├── overlay/                     # camada aplicada sobre o sistema
 │   ├── etc/
@@ -376,6 +403,7 @@ partes; o Git guarda apenas fontes, scripts, documentação e hashes.
 ## 📚 Documentação
 
 - [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
+- [`docs/ESTADO-BUILD-18.2-mini.md`](docs/ESTADO-BUILD-18.2-mini.md): estado da revisão 18.2-mini (edição mini, gestor de ficheiros GTK).
 - [`docs/ESTADO-BUILD-18.1-r5.md`](docs/ESTADO-BUILD-18.1-r5.md): estado da revisão 18.1-r5 (instalador Anymous no live, app 1.0.2, `trust-desktop.sh`).
 - [`docs/ESTADO-BUILD-18.1-r4.md`](docs/ESTADO-BUILD-18.1-r4.md): estado da revisão 18.1-r4 (loop “Reset System”, menu de 10 s, `loop` do Waydroid).
 - [`docs/ESTADO-BUILD-18.1-r3.md`](docs/ESTADO-BUILD-18.1-r3.md): estado da revisão 18.1-r3 (stub `EFI/BOOT`, imagens do Waydroid fora da ISO).

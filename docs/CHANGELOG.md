@@ -1,5 +1,19 @@
 # Changelog — Anymous
 
+## 18.2-mini "Skoll Night" — 18/12/2026
+
+- Codename da linha 18.x renomeado de "Tahoe" para **"Skoll Night"**.
+- Nova edição **mini**: remoção das ferramentas de hacking e de pacotes extra
+  dentro do LiveRoot (sem tocar no sistema real), com exclusão de bundles
+  grandes (Flatpak, Metasploit, AAVMF) e compressão zstd 19.
+- Novo gestor de ficheiros `anymous-files` (GTK3): ícones por tipo de
+  ficheiro, ZIP/TAR, encriptação GPG, propriedades e pesquisa; corre como
+  administrador via `pkexec`.
+- ISO 18.2-mini gerada com `penguins-eggs`: 2.514.124.800 bytes (2,34 GiB),
+  SHA-256 `ce996786e6183d2fbfc55533f147801c6b8be4b270440057c0d2579c8dbcda19`.
+  Validada: desktop, instalador e app presentes; ferramentas e bundles
+  grandes ausentes; um só kernel; `scripts/live` no initrd; sem `EFI/debian`.
+
 ## 18.1-r5 "Skoll Night" — 17/12/2026
 
 - Instalador Anymous incluído no sistema live: Cutefish Installer recompilado

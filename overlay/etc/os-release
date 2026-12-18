@@ -1,7 +1,7 @@
-PRETTY_NAME="Anymous 18.1"
+PRETTY_NAME="Anymous 18.2"
 NAME="Anymous"
-VERSION="18.1 (Skoll Night)"
-VERSION_ID="18.1"
+VERSION="18.2 (Skoll Night)"
+VERSION_ID="18.2"
 VERSION_CODENAME=trixie
 DEBIAN_VERSION_FULL="13.8"
 ID=anymous

@@ -15,4 +15,4 @@ remaster:
       # 1M dictionary, x86 filter on x86 systems) and ignores 'level'.
       algorithm: "zstd"
       # Level: only used by zstd, 1-22 (with 1M blocks, 19 is about as good as it gets)
-      level: 3
+      level: 19

@@ -1,0 +1,54 @@
+#!/bin/bash
+# Anymous mini: remove pacotes extra dentro do LiveRoot durante o remaster.
+# Corre em chroot no LiveRoot (nunca no sistema real): /usr e /var estao num
+# overlay temporario, portanto as remocoes nao afetam o sistema hospedeiro.
+set -u
+
+export DEBIAN_FRONTEND=noninteractive
+export LC_ALL=C
+
+WANTED="metasploit-framework zphisher hashcat bettercap nmap masscan netcat-openbsd
+socat tcpdump tshark hping3 python3-scapy whois bind9-dnsutils ldnsutils
+proxychains4 smbclient sqlmap nikto gobuster ffuf whatweb wafw00f dirb wfuzz
+recon-ng sslscan testssl.sh hydra medusa john crunch cewl chntpw fcrackzip
+pdfcrack python3-impacket python3-pwntools aircrack-ng macchanger reaver bully
+pixiewps hcxdumptool hcxtools cowpatty mdk4 wifite binwalk yara python3-yara
+foremost sleuthkit gdb apktool adb fastboot rdpdump dsniff nbtscan
+ettercap-text-only docker.io docker-buildx containerd qemu-system-x86
+openjdk-21-jre-headless gnome-user-docs fonts-noto-cjk libpocl2t64
+linux-image-6.12.117+deb13-amd64 linux-image-6.12.118+deb13-amd64
+firmware-netronome firmware-marvell-prestera firmware-nvidia-graphics
+firmware-nvidia-tesla-535-gsp firmware-mediatek
+gcc-14 cmake libicu-dev libclang-cpp18"
+
+installed=""
+for package in $WANTED; do
+    if dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed'; then
+        installed="$installed $package"
+    fi
+done
+
+if [ -z "${installed# }" ]; then
+    echo "anymous-mini: nada para remover"
+    exit 0
+fi
+
+echo "anymous-mini: a remover:$installed"
+
+# Sem arranque de servicos durante a operacao.
+printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
+chmod 0755 /usr/sbin/policy-rc.d
+
+# O plano regenera o initramfs depois desta etapa.
+if [ -f /etc/initramfs-tools/update-initramfs.conf ]; then
+    sed -i 's/^update_initramfs=.*/update_initramfs=no/' /etc/initramfs-tools/update-initramfs.conf
+fi
+
+# shellcheck disable=SC2086
+apt-get purge -y $installed || dpkg --purge --force-depends $installed || true
+apt-get autoremove -y || true
+apt-get clean || true
+
+rm -f /usr/sbin/policy-rc.d
+rm -rf /var/lib/apt/lists/*
+exit 0

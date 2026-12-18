@@ -32,3 +32,11 @@ home/aycher/
 # WAYDROID (imagens grandes; baixar com waydroid init)
 # ==========================================
 var/lib/waydroid/images/
+
+# ==========================================
+# MINI 18.2: grandes, reinstalaveis ou inuteis no live
+# ==========================================
+var/lib/flatpak/
+opt/metasploit-framework/
+opt/zphisher/
+usr/share/AAVMF/
