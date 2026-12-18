@@ -1,5 +1,12 @@
 # Changelog — Anymous
 
+## Não lançado
+
+- **Nautilus v2**: Nautilus 48.3 recompilado com encriptação/desencriptação
+  GPG no menu de contexto e branding “Nautilus v2”. Instalado em
+  `/usr/local` (o do sistema mantém-se). Próxima ISO será **18.3-mini**.
+- Patch e instruções em `apps/nautilus-v2/`.
+
 ## 18.2-mini "Skoll Night" — 18/12/2026
 
 - Codename da linha 18.x renomeado de "Tahoe" para **"Skoll Night"**.
