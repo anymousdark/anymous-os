@@ -1,11 +1,20 @@
 # Changelog — Anymous
 
-## Não lançado
+## 18.5-mini "Skoll Night" — 18/12/2026
 
-- **Encrypt**: Nautilus 48.3 recompilado com encriptação/desencriptação GPG
-  no menu de contexto, ícone próprio e binário `encrypt`. Instalado em
-  `/usr/local` (o Nautilus do sistema mantém-se). Repositório:
-  <https://github.com/anymousdark/encrypt>. Próxima ISO será **18.3-mini**.
+- ISO mini final: 2.475.753.472 bytes (2,31 GiB), SHA-256
+  `eb6ae5da0ff492efcf860b079066be891d569b67d56679954ae20d8101bf7333`.
+- Inclui o **Encrypt 2.0.1** (nova UI GTK3, agrupamento por tipo, GPG
+  simétrico e assimétrico, assinatura, verificação e gestão de chaves) e o
+  **Nautilus v2** (Nautilus 48.3 com ações de encriptação).
+- Mantém tor, Helium, Wireshark, Neovim, Monero, nmap, net-tools, zphisher,
+  wifite e FDR; remove a maioria das ferramentas de hacking e os bundles
+  grandes (Flatpak, Metasploit, AAVMF).
+- Serviços que falhavam no boot mascarados: `waydroid-container`,
+  `fwupd-refresh`, `speech-dispatcher`, `libvirtd`, `gnome-remote-desktop` e
+  `systemd-networkd-wait-online`.
+- `/etc/skel` com oh-my-bash e o tema `tutorial`.
+- Validada por montagem; boot testado em QEMU na mesma base.
 
 ## 18.2-mini "Skoll Night" — 18/12/2026
 

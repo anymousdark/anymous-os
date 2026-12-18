@@ -34,7 +34,7 @@ disponível, sem transformar o sistema num labirinto de configs.
 | **Boot** | BIOS legado + UEFI (El Torito) |
 | **Volume da ISO** | `OA_LIVE` |
 | **ISO completa (18.1-r5)** | 4,42 GiB · 3 partes |
-| **ISO mini (18.2-mini)** | 2,34 GiB |
+| **ISO mini (18.5-mini)** | 2,31 GiB |
 
 **Repositório oficial:** <https://github.com/anymousdark/anymous-os>
 
@@ -44,9 +44,10 @@ disponível, sem transformar o sistema num labirinto de configs.
 
 ### Edição mini
 
-A **18.2-mini** tem 2,34 GiB: as ferramentas de hacking e os grandes bundles
-saem do live, mas o desktop Cutefish, o instalador, o Waydroid e as apps do dia
-a dia ficam. Ver [`docs/ESTADO-BUILD-18.2-mini.md`](docs/ESTADO-BUILD-18.2-mini.md).
+A **18.5-mini** tem 2,31 GiB: a maioria das ferramentas de hacking e os
+grandes bundles saem do live, mas ficam o desktop Cutefish, o instalador, o
+Waydroid, o Encrypt, o Helium, o Wireshark, o nmap, o wifite, o zphisher, o
+Neovim, o Monero e o FDR. Ver [`docs/ESTADO-BUILD-18.5-mini.md`](docs/ESTADO-BUILD-18.5-mini.md).
 
 ### Gestor de ficheiros próprio
 
@@ -147,14 +148,16 @@ baixadas e unidas.
 O guia completo, com comandos para Linux, macOS e Windows, está em
 [`docs/BAIXAR-ISO.md`](docs/BAIXAR-ISO.md).
 
-### ISO mini · 18.2-mini
+### ISO mini · 18.5-mini
 
-A ISO mini tem **2,34 GiB** (2.514.124.800 bytes): desktop Cutefish completo,
-instalador Anymous e gestor de ficheiros, sem as ferramentas de hacking.
+A ISO mini tem **2,31 GiB** (2.475.753.472 bytes): desktop Cutefish completo,
+instalador Anymous e o gestor de ficheiros Encrypt, sem a maioria das
+ferramentas de hacking (ficam as apps escolhidas: Helium, Wireshark, nmap,
+wifite, zphisher, Neovim, Monero, FDR, tor).
 
 | Arquivo | Tamanho | SHA256 |
 |---|---:|---|
-| `Anymous-18.2-mini-amd64.iso` | 2.514.124.800 bytes | `ce996786e6183d2fbfc55533f147801c6b8be4b270440057c0d2579c8dbcda19` |
+| `Anymous-18.5-mini-amd64.iso` | 2.475.753.472 bytes | `eb6ae5da0ff492efcf860b079066be891d569b67d56679954ae20d8101bf7333` |
 
 > A publicação da mini no GitHub está pendente do upload das partes; até lá a
 > ISO é distribuída pelo Ventoy.
@@ -260,7 +263,7 @@ O script:
 1. garante o `live-boot` e regenera o initramfs;
 2. remove `/etc/anymous-firstboot-done` e restos de builds antigas;
 3. roda `eggs remaster --anonymous --path /home/eggs`;
-4. renomeia a imagem para `Anymous-18.2-mini-amd64.iso`;
+4. renomeia a imagem para `Anymous-18.5-mini-amd64.iso`;
 5. calcula o SHA256 e grava `SHA256SUMS`.
 
 Para copiar para o Ventoy no fim:
@@ -377,7 +380,7 @@ telefone principal. O QR expira ao reiniciar o Waydroid; gere outro se preciso.
 │   ├── ESTADO-BUILD-18.1-r3.md
 │   ├── ESTADO-BUILD-18.1-r4.md
 │   ├── ESTADO-BUILD-18.1-r5.md
-│   ├── ESTADO-BUILD-18.2-mini.md
+│   ├── ESTADO-BUILD-18.5-mini.md
 │   └── ESTADO-BUILD.md          # histórico da 12.8
 ├── overlay/                     # camada aplicada sobre o sistema
 │   ├── etc/
@@ -403,7 +406,7 @@ partes; o Git guarda apenas fontes, scripts, documentação e hashes.
 ## 📚 Documentação
 
 - [`REGRAS.md`](REGRAS.md): regras de versão, build, NVRAM e preservação de partições.
-- [`docs/ESTADO-BUILD-18.2-mini.md`](docs/ESTADO-BUILD-18.2-mini.md): estado da revisão 18.2-mini (edição mini, gestor de ficheiros GTK).
+- [`docs/ESTADO-BUILD-18.5-mini.md`](docs/ESTADO-BUILD-18.5-mini.md): estado da revisão 18.5-mini (edição mini, gestor de ficheiros GTK).
 - [`docs/ESTADO-BUILD-18.1-r5.md`](docs/ESTADO-BUILD-18.1-r5.md): estado da revisão 18.1-r5 (instalador Anymous no live, app 1.0.2, `trust-desktop.sh`).
 - [`docs/ESTADO-BUILD-18.1-r4.md`](docs/ESTADO-BUILD-18.1-r4.md): estado da revisão 18.1-r4 (loop “Reset System”, menu de 10 s, `loop` do Waydroid).
 - [`docs/ESTADO-BUILD-18.1-r3.md`](docs/ESTADO-BUILD-18.1-r3.md): estado da revisão 18.1-r3 (stub `EFI/BOOT`, imagens do Waydroid fora da ISO).
