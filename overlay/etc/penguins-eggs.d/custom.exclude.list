@@ -38,5 +38,4 @@ var/lib/waydroid/images/
 # ==========================================
 var/lib/flatpak/
 opt/metasploit-framework/
-opt/zphisher/
 usr/share/AAVMF/

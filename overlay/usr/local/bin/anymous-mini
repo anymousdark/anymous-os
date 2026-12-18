@@ -7,12 +7,12 @@ set -u
 export DEBIAN_FRONTEND=noninteractive
 export LC_ALL=C
 
-WANTED="metasploit-framework zphisher hashcat bettercap nmap masscan netcat-openbsd
-socat tcpdump tshark hping3 python3-scapy whois bind9-dnsutils ldnsutils
+WANTED="metasploit-framework zenmap hashcat bettercap masscan netcat-openbsd
+socat tcpdump hping3 python3-scapy whois bind9-dnsutils ldnsutils
 proxychains4 smbclient sqlmap nikto gobuster ffuf whatweb wafw00f dirb wfuzz
 recon-ng sslscan testssl.sh hydra medusa john crunch cewl chntpw fcrackzip
 pdfcrack python3-impacket python3-pwntools aircrack-ng macchanger reaver bully
-pixiewps hcxdumptool hcxtools cowpatty mdk4 wifite binwalk yara python3-yara
+pixiewps hcxdumptool hcxtools cowpatty mdk4 binwalk yara python3-yara
 foremost sleuthkit gdb apktool adb fastboot rdpdump dsniff nbtscan
 ettercap-text-only docker.io docker-buildx containerd qemu-system-x86
 openjdk-21-jre-headless gnome-user-docs fonts-noto-cjk libpocl2t64
@@ -50,5 +50,11 @@ apt-get autoremove -y || true
 apt-get clean || true
 
 rm -f /usr/sbin/policy-rc.d
+
+# Servicos que falham no live (sem hardware/servicos de sistema): nao arrancar.
+systemctl mask libvirtd.service libvirtd.socket libvirtd-ro.socket \
+    gnome-remote-desktop.service systemd-networkd-wait-online.service 2>/dev/null || true
+systemctl disable speech-dispatcher.service 2>/dev/null || true
+
 rm -rf /var/lib/apt/lists/*
 exit 0

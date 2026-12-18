@@ -2,10 +2,10 @@
 
 ## Não lançado
 
-- **Nautilus v2**: Nautilus 48.3 recompilado com encriptação/desencriptação
-  GPG no menu de contexto e branding “Nautilus v2”. Instalado em
-  `/usr/local` (o do sistema mantém-se). Próxima ISO será **18.3-mini**.
-- Patch e instruções em `apps/nautilus-v2/`.
+- **Encrypt**: Nautilus 48.3 recompilado com encriptação/desencriptação GPG
+  no menu de contexto, ícone próprio e binário `encrypt`. Instalado em
+  `/usr/local` (o Nautilus do sistema mantém-se). Repositório:
+  <https://github.com/anymousdark/encrypt>. Próxima ISO será **18.3-mini**.
 
 ## 18.2-mini "Skoll Night" — 18/12/2026
 
