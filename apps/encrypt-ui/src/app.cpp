@@ -1397,11 +1397,11 @@ void nameColumnData(GtkTreeViewColumn*, GtkCellRenderer* renderer, GtkTreeModel*
     g_free(uri);
 }
 
-void onTreeButtonPress(GtkWidget*, GdkEventButton* event, gpointer data)
+gboolean onTreeButtonPress(GtkWidget*, GdkEventButton* event, gpointer data)
 {
     auto* app = static_cast<App*>(data);
     if (event->type != GDK_BUTTON_PRESS || event->button != 3)
-        return;
+        return FALSE;
 
     GtkTreePath* path = nullptr;
     if (gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(app->tree), int(event->x), int(event->y), &path, nullptr,
@@ -1448,6 +1448,7 @@ void onTreeButtonPress(GtkWidget*, GdkEventButton* event, gpointer data)
     gtk_widget_show_all(menu);
     gtk_menu_popup_at_pointer(GTK_MENU(menu), reinterpret_cast<GdkEvent*>(event));
     g_signal_connect_swapped(menu, "deactivate", G_CALLBACK(gtk_widget_destroy), menu);
+    return TRUE;
 }
 
 void addPlace(App* app, const char* icon, const char* text, const char* target)

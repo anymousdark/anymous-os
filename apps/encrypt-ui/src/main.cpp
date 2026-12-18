@@ -205,6 +205,37 @@ int main(int argc, char** argv)
                         }
                         anymous::appNavigate(app, g_get_home_dir(), true);
 
+                        // diagnostico: linhas e ativacao de pasta
+                        {
+                            GtkTreeModel* model = GTK_TREE_MODEL(app->store);
+                            GtkTreeIter group;
+                            int rows = 0, withIcon = 0;
+                            if (gtk_tree_model_get_iter_first(model, &group)) do {
+                                gchar* groupName = nullptr;
+                                gtk_tree_model_get(model, &group, anymous::ColumnName, &groupName, -1);
+                                std::printf("grupo: %s\n", groupName ? groupName : "?");
+                                g_free(groupName);
+                                GtkTreeIter child;
+                                int children = 0, childIcons = 0;
+                                if (gtk_tree_model_iter_children(model, &child, &group)) do {
+                                    gchar* uri = nullptr; gboolean isDir = FALSE; gchar* name = nullptr; GdkPixbuf* icon = nullptr;
+                                    gtk_tree_model_get(model, &child, anymous::ColumnUri, &uri, anymous::ColumnIsDir, &isDir, anymous::ColumnName, &name, anymous::ColumnIcon, &icon, -1);
+                                    ++children; ++rows;
+                                    if (icon) { ++childIcons; ++withIcon; g_object_unref(icon); }
+                                    if (isDir && uri && *uri && children == 1) {
+                                        GtkTreePath* path = gtk_tree_model_get_path(model, &child);
+                                        const std::string before = app->currentUri;
+                                        g_signal_emit_by_name(app->tree, "row-activated", path, nullptr);
+                                        std::printf("ativacao: %s -> %s\n", before.c_str(), app->currentUri.c_str());
+                                        gtk_tree_path_free(path);
+                                    }
+                                    g_free(uri); g_free(name);
+                                } while (gtk_tree_model_iter_next(model, &child));
+                                std::printf("  filhos: %d (com icone %d)\n", children, childIcons);
+                            } while (gtk_tree_model_iter_next(model, &group));
+                            std::printf("total linhas: %d, com icone: %d\n", rows, withIcon);
+                        }
+
                         const int channels = gdk_pixbuf_get_n_channels(pixbuf);
                         const int stride = gdk_pixbuf_get_rowstride(pixbuf);
                         const guchar* pixels = gdk_pixbuf_get_pixels(pixbuf);
