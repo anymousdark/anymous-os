@@ -73,3 +73,6 @@
 - Não remover bibliotecas de runtime (ex.: `libmalcontent-0.so.0`, `libmalcontent-ui-1.so.1`),
   mesmo ao remover o controle parental.
 - Memória 3,4 GiB: evitar QEMU/builds paralelos; `mksquashfs -processors 1`.
+- Cada build nova de ISO: **publicar no GitHub** (release no `anymous-os`, partes
+  abaixo de 2 GiB), **atualizar o Anymous Downloader** com os dados da nova
+  edição e **compilar e publicar** os pacotes `.exe`/`.deb` no GitHub.
