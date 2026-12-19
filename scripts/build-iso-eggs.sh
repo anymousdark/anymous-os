@@ -4,7 +4,7 @@
 # Requer: penguins-eggs, xorriso, mksquashfs, live-boot.
 set -euo pipefail
 
-VERSION="18.5-mini"
+VERSION="18.6-mini"
 BASE="/home/eggs"
 FINAL="$BASE/Anymous-${VERSION}-amd64.iso"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -51,7 +51,9 @@ lsinitramfs "/boot/initrd.img-$(uname -r)" | grep -x "scripts/live" >/dev/null \
     || die "o initramfs não contém scripts/live (live-boot ausente)."
 
 say "limpando estado de primeiro boot e restos de builds antigas"
-rm -f /etc/anymous-firstboot-done
+FIRSTBOOT_DONE=/etc/anymous-firstboot-done
+rm -f "$FIRSTBOOT_DONE"
+trap 'touch "$FIRSTBOOT_DONE"' EXIT
 rm -rf "$BASE/isodir" "$BASE/liveroot" "$BASE/.overlay"
 mkdir -p "$BASE"
 
